@@ -21,7 +21,8 @@ a{color:inherit}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 .stage video,.stage img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 58%,rgba(0,0,0,.62));pointer-events:none}
-.intro{position:absolute;left:max(24px,6vw);bottom:15vh;max-width:640px;transition:opacity .5s,transform .5s}
+.intro{position:absolute;left:max(24px,6vw);bottom:15vh;max-width:640px;transition:opacity .5s,transform .5s;text-shadow:0 2px 22px rgba(0,0,0,.55)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 55%);pointer-events:none}
 .intro .k,.room .k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#f3c9a6}
 .intro h1{font:500 clamp(52px,9vw,124px)/.9 "Cormorant Garamond",serif;margin:10px 0 14px}
 .intro p{margin:0;font-size:18px;max-width:34ch;opacity:.9}
@@ -86,11 +87,11 @@ footer{background:var(--ink);color:var(--mut);font-size:12px;letter-spacing:.14e
 </section>
 <footer><span>worldmatters · concept film</span><span>Images are computer-generated</span></footer>
 <script>
-const STOPS=/*STOPS*/[];
+const STOPS=[{"t": 0, "k": "On the desk", "name": "Six houses, one model", "text": "A white architectural maquette. Keep scrolling and the camera flies in.", "map": "The model", "house": ""}, {"t": 2.0, "k": "House 1", "name": "It becomes real", "text": "As we get close, the white model turns into the real villa on the hillside above the Algarve coast.", "map": "House 1", "house": "A"}, {"t": 6.0, "k": "House 1 · ground floor", "name": "Living room", "text": "Double height, oak floor, the sea through the glass, and our giants on the sofa.", "map": "House 1", "house": "A"}, {"t": 10.0, "k": "House 1 · ground floor", "name": "Kitchen", "text": "A long marble island, pale oak and a table for eight that opens onto the olive trees.", "map": "House 1", "house": "A"}, {"t": 12.5, "k": "House 1 · garden", "name": "Terrace", "text": "Out through the glass to the garden and the pool deck.", "map": "House 1", "house": "A"}, {"t": 14.5, "k": "House 1 · sunset", "name": "Infinity pool", "text": "The giants have found the best seat in the house. Cocktails at sunset.", "map": "House 1", "house": "A"}, {"t": 20.0, "k": "Up and away", "name": "Leaving house 1", "text": "The camera rises out over the hillside towards the next house.", "map": "The model", "house": ""}, {"t": 22.0, "k": "House 2", "name": "Around a lap pool", "text": "Three white villas sharing a long blue lap pool and lavender terraces.", "map": "House 2", "house": "B"}, {"t": 25.0, "k": "Back to the model", "name": "The next house", "text": "One more pass over the maquette.", "map": "The model", "house": ""}, {"t": 26.0, "k": "House 3", "name": "Stepped villa", "text": "A stepped villa with a wraparound terrace and an infinity pool at sunset.", "map": "House 3", "house": "C"}];
 const film=document.getElementById('film'),tour=document.getElementById('tour'),intro=document.getElementById('intro'),room=document.getElementById('room'),map=document.getElementById('map');
 const rk=document.getElementById('rk'),rn=document.getElementById('rn'),rt=document.getElementById('rt'),mh=document.getElementById('mh'),bar=document.getElementById('bar');
 const pins={A:document.getElementById('pA'),B:document.getElementById('pB'),C:document.getElementById('pC')};
-let dur=/*DUR*/30,target=0,cur=0,last=-1;
+let dur=30.0,target=0,cur=0,last=-1;
 film.addEventListener('loadedmetadata',()=>{dur=film.duration||dur});
 const unlock=()=>{film.play().then(()=>film.pause()).catch(()=>{})};addEventListener('touchstart',unlock,{once:true,passive:true});
 function prog(){const r=tour.getBoundingClientRect();const span=tour.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/span))}
