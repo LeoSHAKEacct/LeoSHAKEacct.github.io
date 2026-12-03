@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Maquette · worldmatters</title>
+<meta name="description" content="Six houses on a desk. Fly into the white architectural model, watch one house become real, walk through it with our giants, then jump to the next.">
+<meta property="og:title" content="The Maquette · worldmatters">
+<meta property="og:description" content="From a white architectural model to real houses on the Algarve coast.">
+<meta property="og:image" content="poster.jpg">
+<script>history.scrollRestoration="manual";(function(){var stop=false,t0=Date.now();function hold(){if(stop)return;window.scrollTo(0,0);if(Date.now()-t0<2500)requestAnimationFrame(hold)}["wheel","touchstart","keydown","mousedown"].forEach(function(e){addEventListener(e,function(){stop=true},{once:true,passive:true})});hold()})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14110e;--paper:#efe8dc;--mut:#8d8478;--sun:#e0915a;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:#f4efe7;font:400 16px/1.55 Manrope,system-ui,sans-serif}
+a{color:inherit}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px max(18px,env(safe-area-inset-left));pointer-events:none}
+.top a{pointer-events:auto;text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.tour{position:relative;height:1500vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.stage video,.stage img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 58%,rgba(0,0,0,.62));pointer-events:none}
+.intro{position:absolute;left:max(24px,6vw);bottom:15vh;max-width:640px;transition:opacity .5s,transform .5s}
+.intro .k,.room .k{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#f3c9a6}
+.intro h1{font:500 clamp(52px,9vw,124px)/.9 "Cormorant Garamond",serif;margin:10px 0 14px}
+.intro p{margin:0;font-size:18px;max-width:34ch;opacity:.9}
+.intro .cue{margin-top:22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.gone{opacity:0;transform:translateY(-12px);pointer-events:none}
+.room{position:absolute;left:max(24px,6vw);bottom:9vh;max-width:520px;transition:opacity .45s}
+.room h2{font:500 clamp(36px,5.4vw,68px)/1 "Cormorant Garamond",serif;margin:8px 0 10px}
+.room p{margin:0;max-width:40ch;opacity:.92}
+.map{position:absolute;right:max(18px,3vw);top:max(70px,9vh);width:min(300px,34vw);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:rgba(20,17,14,.55);backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.35);transition:opacity .5s}
+.map .cap{display:flex;justify-content:space-between;padding:8px 12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.map .cap b{font-weight:600;color:#f3c9a6}
+.map .pic{position:relative}
+.map img{display:block;width:100%;filter:saturate(.7)}
+.pin{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.25);transition:all .35s;font:600 10px/14px Manrope;text-align:center;color:#fff}
+.pin.on{background:var(--sun);border-color:#fff;transform:scale(1.35);box-shadow:0 0 0 6px rgba(224,145,90,.35)}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:var(--sun);width:0}
+.after{background:var(--paper);color:var(--ink);padding:110px max(24px,6vw) 90px}
+.after .wrap{max-width:1100px;margin:0 auto}
+.after h3{font:500 clamp(40px,6vw,76px)/1 "Cormorant Garamond",serif;margin:0 0 18px}
+.after p{max-width:60ch;color:#4b443c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:36px 0}
+.grid figure{margin:0}.grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.grid figcaption{font-size:13px;color:#6a6156;margin-top:6px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.btn.dark{background:var(--ink);color:var(--paper)}
+footer{background:var(--ink);color:var(--mut);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:26px max(24px,6vw);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:640px){.tour{height:1300vh}.map{width:44vw;top:64px}.room{bottom:7vh;right:24px}.intro p{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="https://leoshakeacct.github.io/worldmatters/">worldmatters</a><a href="https://www.instagram.com/world_matters_pd/" target="_blank" rel="noopener">@world_matters_pd</a></div>
+<section class="tour" id="tour" aria-label="Flight from the white model into the real houses">
+  <div class="stage">
+    <img class="poster" src="poster.jpg" alt="White architectural maquette of six modern houses on a wooden desk">
+    <video id="film" src="film.mp4" muted playsinline preload="auto" poster="poster.jpg"></video>
+    <div class="shade"></div>
+    <div class="intro" id="intro">
+      <div class="k">worldmatters · concept</div>
+      <h1>The Maquette</h1>
+      <p>Six houses on a desk. Fly into the white model, watch a house become real, walk through it with our giants, then jump to the next one.</p>
+      <div class="cue">Scroll to fly in ↓</div>
+    </div>
+    <div class="room gone" id="room"><div class="k" id="rk"></div><h2 id="rn"></h2><p id="rt"></p></div>
+    <div class="map gone" id="map"><div class="cap"><span>The model</span><b id="mh">—</b></div><div class="pic"><img src="map.jpg" alt="The maquette from above"><span class="pin" id="pA" style="left:52%;top:60%">1</span><span class="pin" id="pB" style="left:73%;top:46%">2</span><span class="pin" id="pC" style="left:38%;top:47%">3</span></div><div class="bar" id="bar"></div></div>
+  </div>
+</section>
+<section class="after">
+  <div class="wrap">
+    <h3>From the desk to the coast.</h3>
+    <p>Every project starts as a white model on a table. We turn it into film: the camera flies into the maquette, the house you are looking at becomes real, and you walk through it before a single wall is built. Then we jump to the next house on the same model.</p>
+    <div class="grid">
+      <figure><img src="g_a.jpg" alt="House 1 as a real villa above the Algarve coast"><figcaption>House 1 · three storeys, roof garden, plunge pool</figcaption></figure>
+      <figure><img src="g_living.jpg" alt="Living room of house 1 with the two giants on the sofa"><figcaption>House 1 · living room, with our giants</figcaption></figure>
+      <figure><img src="g_pool.jpg" alt="The giants clinking cocktails in the infinity pool at sunset"><figcaption>House 1 · infinity pool at sunset</figcaption></figure>
+      <figure><img src="g_b.jpg" alt="House 2 with its long lap pool"><figcaption>House 2 · three villas around a lap pool</figcaption></figure>
+      <figure><img src="g_c.jpg" alt="House 3 with an infinity pool at sunset"><figcaption>House 3 · stepped villa, infinity pool</figcaption></figure>
+      <figure><img src="g_maq.jpg" alt="The white maquette on the desk"><figcaption>Where it starts · the white model</figcaption></figure>
+    </div>
+    <div class="btns"><a class="btn dark" href="#tour" id="again">Fly in again</a><a class="btn" href="https://www.instagram.com/world_matters_pd/" target="_blank" rel="noopener">Follow @world_matters_pd</a><a class="btn" href="https://leoshakeacct.github.io/worldmatters/#contact">Start a project</a></div>
+  </div>
+</section>
+<footer><span>worldmatters · concept film</span><span>Images are computer-generated</span></footer>
+<script>
+const STOPS=/*STOPS*/[];
+const film=document.getElementById('film'),tour=document.getElementById('tour'),intro=document.getElementById('intro'),room=document.getElementById('room'),map=document.getElementById('map');
+const rk=document.getElementById('rk'),rn=document.getElementById('rn'),rt=document.getElementById('rt'),mh=document.getElementById('mh'),bar=document.getElementById('bar');
+const pins={A:document.getElementById('pA'),B:document.getElementById('pB'),C:document.getElementById('pC')};
+let dur=/*DUR*/30,target=0,cur=0,last=-1;
+film.addEventListener('loadedmetadata',()=>{dur=film.duration||dur});
+const unlock=()=>{film.play().then(()=>film.pause()).catch(()=>{})};addEventListener('touchstart',unlock,{once:true,passive:true});
+function prog(){const r=tour.getBoundingClientRect();const span=tour.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/span))}
+function update(){
+  const p=prog();target=p*(dur-0.05);
+  intro.classList.toggle('gone',p>0.02);
+  let s=null;for(const x of STOPS)if(target>=x.t)s=x;
+  room.classList.toggle('gone',!s||p<=0.02);map.classList.toggle('gone',p<=0.02);
+  if(s&&s!==last){last=s;rk.textContent=s.k;rn.textContent=s.name;rt.textContent=s.text;mh.textContent=s.map;for(const k in pins)pins[k].classList.toggle('on',k===s.house)}
+  bar.style.width=(p*100).toFixed(1)+'%';
+}
+function tick(){cur+=(target-cur)*0.12;if(Math.abs(target-cur)<0.001)cur=target;if(film.readyState>=1&&Math.abs(film.currentTime-cur)>0.02)film.currentTime=cur;requestAnimationFrame(tick)}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();tick();
+document.getElementById('again').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body>
+</html>
