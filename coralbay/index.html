@@ -273,7 +273,11 @@ footer{position:relative;z-index:2;background:#041a1f;padding:34px clamp(18px,6v
 footer .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
 .wa-fab{position:fixed;right:18px;bottom:18px;z-index:45;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.5)}
 .wa-fab svg{width:28px;height:28px;fill:#fff}
-body.detail-open .wa-fab{display:none}
+body.detail-open .wa-fab,body.detail-open .to-top{display:none}
+.to-top{position:fixed;right:22px;bottom:86px;z-index:45;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(6,35,42,.82);backdrop-filter:blur(10px);display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:.35s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{border-color:var(--gold);background:var(--teal)}
+.to-top svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.scene.on .m{animation:none}.ticker .tk{animation:none}}
 </style>
 </head>
@@ -471,6 +475,7 @@ body.detail-open .wa-fab{display:none}
   <div>*Las imágenes son una representación gráfica del artista de cómo lucirán y estarán ambientados los espacios. No deben entenderse como una reproducción exacta y pueden tener cambios sin previo aviso.</div>
 </footer>
 
+<button class="to-top" id="toTop" aria-label="Volver arriba"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <a class="wa-fab" href="https://wa.me/573012202670?text=Hola%2C%20estoy%20interesado%20en%20Coral%20Bay%20Bar%C3%BA" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
 <script>
@@ -558,7 +563,8 @@ setTimeout(() => chapters[0].classList.add('in'), 120);
 const appIO = new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('app', e.isIntersecting)), { threshold: 0.05 });
 ['#lotes', '#pagos', '#contacto'].forEach(s => appIO.observe($(s)));
 // contact uses its own photo; the explorer and payments cover the film
-addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 40), { passive: true });
+addEventListener('scroll', () => { $('#nav').classList.toggle('solid', scrollY > 40); $('#toTop').classList.toggle('show', scrollY > innerHeight * 0.8); }, { passive: true });
+$('#toTop').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 
 const AMEN = ['Marina privada y canales navegables', 'Club de playa frente al mar', 'Piscinas para adultos y niños, jacuzzis y solárium', 'Bar húmedo y zona para restaurantes', 'Salón de eventos, gimnasio y rooftop', 'Cancha de pádel, volleyball y fútbol playa', 'Sendero ecológico y circuito de jogging', 'Zona para deportes acuáticos', 'Parque de agua infantil y salón de juegos', 'Zona de relajación y yoga', 'Zona comercial', 'Portería'];
 $('#amenList').innerHTML = AMEN.map(a => `<li>${a}</li>`).join('');
@@ -688,15 +694,15 @@ const svg = $('#map'), wrap = $('#mapwrap');
 const IMG = { w: 1920, h: 1080 };
 let vb = { x: 0, y: 0, w: 1920, h: 1080 }, aspect = 16 / 9, anim = null;
 function sizeView() { const r = wrap.getBoundingClientRect(); aspect = r.width / Math.max(1, r.height); vb.h = vb.w / aspect; clamp(); draw(); }
-function clamp() {
-  const maxW = Math.max(IMG.w, IMG.h * aspect) * 1.05;
-  vb.w = Math.min(Math.max(vb.w, 140), maxW); vb.h = vb.w / aspect;
-  const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
-  // the centre may go up to the plan's edge, so a lot at the edge can still sit beside the detail drawer
-  const ncx = Math.min(Math.max(cx, 0), IMG.w);
-  const ncy = Math.min(Math.max(cy, 0), IMG.h);
-  vb.x = ncx - vb.w / 2; vb.y = ncy - vb.h / 2;
+// the plan always fills the view: no zooming out past it, no dragging it off screen
+function bound(v) {
+  const coverW = Math.min(IMG.w, IMG.h * aspect);              // widest view with no empty edges
+  v.w = Math.min(Math.max(v.w, 140), coverW); v.h = v.w / aspect;
+  v.x = v.w >= IMG.w ? (IMG.w - v.w) / 2 : Math.min(Math.max(v.x, 0), IMG.w - v.w);
+  v.y = v.h >= IMG.h ? (IMG.h - v.h) / 2 : Math.min(Math.max(v.y, 0), IMG.h - v.h);
+  return v;
 }
+function clamp() { bound(vb); }
 function draw() { svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
 function flyTo(bb, pad = 1.6, ms = 1100) {
   cancelAnimationFrame(anim);
@@ -704,6 +710,7 @@ function flyTo(bb, pad = 1.6, ms = 1100) {
   const to = { w, h: w / aspect }; to.x = bb.x + bb.w / 2 - to.w / 2; to.y = bb.y + bb.h / 2 - to.h / 2;
   // when the detail drawer covers the right side on desktop, shift the lot left
   if (sel && $('#detail').classList.contains('open') && innerWidth > 860) to.x += Math.min(420, wrap.clientWidth * 0.45) / wrap.clientWidth * to.w / 2;
+  bound(to);
   const from = { ...vb }, t0 = performance.now();
   (function step(t) {
     const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
