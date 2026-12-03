@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coral Bay Marina Club · Lotes frente al mar en la Milla de Oro de Barú</title>
+<meta name="description" content="Lotes para casas frente al mar Caribe en la Milla de Oro de Barú, Cartagena. Marina privada, club de playa y amenidades de lujo. Mira la disponibilidad, precios y formas de pago lote por lote.">
+<meta name="theme-color" content="#06232a">
+<link rel="icon" href="img/logo.svg">
+<link rel="preload" as="image" href="img/piscina-mar.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#06232a; --deep2:#0a2f37; --teal:#117e83; --aqua:#5fe3d9; --sand:#f4ede1; --gold:#c9a96e; --gold2:#e6cf9f;
+  --ink:#eaf6f5; --muted:#a9c4c4; --line:rgba(255,255,255,.14); --glass:rgba(6,35,42,.55);
+  --sold:#7f8ea3; --res:#e0b65e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.eyebrow{font:600 11px/1 Montserrat;letter-spacing:.32em;text-transform:uppercase;color:var(--gold2)}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--gold);vertical-align:middle;margin-right:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font:600 13px Montserrat;letter-spacing:.08em;text-transform:uppercase;border:0;transition:.3s}
+.btn-gold{background:linear-gradient(100deg,var(--gold2),var(--gold));color:#2a1e08;box-shadow:0 12px 40px -12px rgba(201,169,110,.8)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.btn-ghost:hover{border-color:var(--gold)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,44px);transition:.4s}
+nav.solid{background:rgba(6,35,42,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:10px;padding-bottom:10px}
+.logo img{height:46px;filter:brightness(0) invert(1);display:block}
+nav.solid .logo img{height:38px}
+.nav-links{display:flex;gap:28px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nav-links a:hover{color:#fff}
+.nav-right{display:flex;gap:10px;align-items:center}
+.nav-right .btn{padding:10px 18px;font-size:11px}
+@media(max-width:980px){.nav-links{display:none}}
+@media(max-width:520px){.nav-right .btn-ghost{display:none}.logo img{height:38px}}
+
+/* ---------- the film: a fixed stage of scenes ---------- */
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#041a1f}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.scene.on{opacity:1}
+.scene .m{position:absolute;inset:-6%;background-size:cover;background-position:center;will-change:transform}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.scene video.ready{opacity:1}
+/* slow cinematic camera moves, one per scene */
+.scene.on .m{animation:var(--move,push) 16s ease-out both}
+@keyframes push{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.16) translate(-1%,1%)}}
+@keyframes panL{from{transform:scale(1.14) translate(3%,0)}to{transform:scale(1.14) translate(-3%,-1%)}}
+@keyframes panR{from{transform:scale(1.14) translate(-3%,1%)}to{transform:scale(1.14) translate(3%,0)}}
+@keyframes rise{from{transform:scale(1.18) translate(0,3%)}to{transform:scale(1.06) translate(0,-2%)}}
+@keyframes descend{from{transform:scale(1.02) rotate(-1.2deg)}to{transform:scale(1.28) rotate(0deg)}}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,26,31,.55),rgba(4,26,31,0) 28%,rgba(4,26,31,0) 55%,rgba(4,26,31,.85)),
+             linear-gradient(90deg,rgba(4,26,31,.55),rgba(4,26,31,0) 55%)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rec{position:fixed;left:clamp(16px,4vw,44px);bottom:22px;z-index:3;font:500 10px Montserrat;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:10px;transition:opacity .4s}
+.rec i{width:7px;height:7px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 10px #ff5a4f;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.rec .tc{font-variant-numeric:tabular-nums;opacity:.7}
+
+/* progress rail */
+#rail{position:fixed;right:clamp(10px,2.2vw,30px);top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:14px;transition:opacity .4s}
+#rail a{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:transparent;transition:.3s}
+#rail a i{width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.6);transition:.3s;flex:none}
+#rail a:hover{color:#fff}
+#rail a.on:hover{color:var(--gold2)}
+#rail a.on i{background:var(--gold);border-color:var(--gold);transform:scale(1.5)}
+body.app #rail,body.app .rec{opacity:0;pointer-events:none}
+@media(max-width:700px){#rail{display:none}}
+
+/* ---------- chapters (text that comes in over the film) ---------- */
+main{position:relative;z-index:2}
+.ch{min-height:130vh;display:flex;align-items:center;padding:120px clamp(18px,6vw,90px)}
+.ch.right{justify-content:flex-end}
+.ch .box{max-width:560px}
+.ch h2{font-size:clamp(40px,6.2vw,82px);margin:18px 0 18px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.ch h2 em{color:var(--gold2)}
+.ch p{font-size:clamp(15px,1.3vw,17px);color:#dcecea;max-width:500px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.panel{background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px)}
+.reveal>*{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.in .reveal>*,.reveal.in>*{opacity:1;transform:none}
+.reveal>*:nth-child(2){transition-delay:.12s}.reveal>*:nth-child(3){transition-delay:.24s}.reveal>*:nth-child(4){transition-delay:.36s}
+.reveal>*:nth-child(5){transition-delay:.48s}.reveal>*:nth-child(6){transition-delay:.6s}.reveal>*:nth-child(7){transition-delay:.72s}
+
+/* hero */
+.hero{min-height:100vh;align-items:flex-end;padding-bottom:16vh}
+.hero h1{font-size:clamp(48px,8.4vw,124px);margin:20px 0 22px;max-width:980px;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p{font-size:clamp(16px,1.6vw,20px);max-width:620px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:24px;height:40px;border:1.5px solid rgba(255,255,255,.6);border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
+
+/* live ticker */
+.ticker{position:fixed;left:0;right:0;top:0;z-index:41;height:30px;overflow:hidden;background:linear-gradient(90deg,var(--teal),#0d5f63);font:600 11px/30px Montserrat;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ticker .tk{display:inline-block;padding-left:100%;animation:tick 40s linear infinite}
+.ticker span{margin:0 28px}
+.ticker b{color:var(--gold2)}
+@keyframes tick{to{transform:translateX(-100%)}}
+body.has-ticker nav{top:30px}
+
+/* info chips & stats */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-size:12px;letter-spacing:.04em;backdrop-filter:blur(8px)}
+.chip svg{width:15px;height:15px;stroke:var(--gold2);fill:none;stroke-width:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.stat{padding:16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.stat b{display:block;font:500 clamp(28px,3.4vw,44px)/1 "Cormorant Garamond";color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.inset{margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.inset img{display:block;width:100%}
+.amen{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:22px;font-size:13.5px}
+.amen li{list-style:none;display:flex;gap:10px;align-items:flex-start;color:#e7f2f1}
+.amen li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua)}
+@media(max-width:560px){.amen{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px}}
+.caption{position:absolute;right:clamp(16px,4vw,44px);bottom:22px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+
+/* ---------- lot explorer ---------- */
+#lotes{position:relative;z-index:2;background:var(--deep);min-height:100vh;padding:96px 0 0}
+.ex-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 clamp(16px,3vw,36px) 18px}
+.ex-head h2{font-size:clamp(34px,4.4vw,58px)}
+.ex-head p{color:var(--muted);font-size:14px;max-width:520px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua);animation:blink 2s infinite}
+.explorer{display:grid;grid-template-columns:320px 1fr;height:calc(100vh - 96px);min-height:620px;border-top:1px solid var(--line)}
+.side{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0;background:var(--deep2)}
+.filters{padding:16px;border-bottom:1px solid var(--line);display:grid;gap:14px}
+.flabel{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between}
+.flabel b{color:#fff;letter-spacing:.04em;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.seg button.on{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.disponible{background:var(--aqua)}.dot.reservado{background:var(--res)}.dot.vendido{background:var(--sold)}
+input[type=range]{width:100%;accent-color:var(--gold)}
+.count{font-size:12px;color:var(--muted);padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.count select{background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:500 12px Montserrat;padding:4px 6px}
+.count select option{background:var(--deep)}
+.list{overflow:auto;flex:1;min-height:0;padding:8px;position:relative}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:.2s}
+.item:hover{background:rgba(255,255,255,.05)}
+.item.on{background:rgba(95,227,217,.1);border-color:rgba(95,227,217,.4)}
+.item .num{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:600 15px Montserrat;background:rgba(255,255,255,.06)}
+.item .t{font-size:13px;font-weight:600}
+.item .s{font-size:11px;color:var(--muted)}
+.item .p{text-align:right;font-size:13px;font-weight:600}
+.item .p small{display:block;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.st-disponible{color:var(--aqua)}.st-reservado{color:var(--res)}.st-vendido{color:var(--sold)}
+
+.mapwrap{position:relative;overflow:hidden;background:#0b3a33;perspective:1400px;min-height:0}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transform-origin:50% 60%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+#map.grabbing{cursor:grabbing}
+.mapwrap.tilt #map{transform:rotateX(38deg) scale(1.12)}
+#map .lot{fill:rgba(17,126,131,.28);stroke:var(--aqua);stroke-width:1.4;vector-effect:non-scaling-stroke;transition:fill .25s,opacity .3s;cursor:pointer}
+#map .lot.reservado{fill:rgba(224,182,94,.5);stroke:var(--res)}
+#map .lot.vendido{fill:rgba(30,40,58,.72);stroke:var(--sold)}
+#map .lot:hover{fill:rgba(95,227,217,.6)}
+#map .lot.reservado:hover{fill:rgba(224,182,94,.75)}
+#map .lot.vendido:hover{fill:rgba(30,40,58,.9)}
+#map .lot.off{opacity:.12;pointer-events:none}
+#map .lot.sel{fill:rgba(255,255,255,.55);stroke:#fff;stroke-width:3;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{fill:rgba(255,255,255,.2)}}
+.mtools{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.mtools button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(6,35,42,.75);backdrop-filter:blur(10px);font-size:18px;display:grid;place-items:center}
+.mtools button.on{background:var(--gold);color:#2a1e08;border-color:var(--gold)}
+.mtools svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.legend{position:absolute;left:14px;bottom:14px;z-index:3;display:flex;gap:14px;padding:9px 14px;border-radius:999px;background:rgba(6,35,42,.75);backdrop-filter:blur(10px);border:1px solid var(--line);font-size:11px}
+.legend span{display:flex;align-items:center;gap:6px}
+.tourbar{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:3;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(6,35,42,.75);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.tourbar button{padding:8px 14px;border-radius:999px;border:0;background:transparent;font-size:12px;font-weight:600;white-space:nowrap}
+.tourbar button.on{background:var(--ink);color:var(--deep)}
+.tourbar button.play{background:linear-gradient(100deg,var(--gold2),var(--gold));color:#2a1e08}
+#tip{position:absolute;z-index:4;pointer-events:none;padding:8px 12px;border-radius:10px;background:rgba(4,26,31,.92);border:1px solid var(--line);font-size:12px;white-space:nowrap;opacity:0;transform:translate(-50%,-120%);transition:opacity .15s}
+#tip b{display:block;font-size:13px}
+.stagecard{position:absolute;left:14px;top:70px;z-index:3;max-width:280px;opacity:0;transform:translateY(10px);transition:.5s;pointer-events:none}
+.stagecard.show{opacity:1;transform:none}
+.stagecard h3{font-size:30px;margin-bottom:4px}
+.stagecard p{font-size:12.5px;color:#d4e6e4}
+.hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.75);background:rgba(4,26,31,.6);padding:6px 12px;border-radius:999px;transition:opacity .5s}
+
+/* detail drawer */
+.detail{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);z-index:5;background:rgba(6,30,36,.94);backdrop-filter:blur(18px);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .55s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.detail.open{transform:none}
+.dhead{position:relative;height:170px;flex:none;background:url(img/aerea-sm.jpg) center/cover}
+.dhead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,30,36,.1),rgba(6,30,36,.95))}
+.dhead .in{position:absolute;left:22px;right:22px;bottom:16px;z-index:1}
+.dhead h3{font-size:46px}
+.dclose{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.35);font-size:18px}
+.dnav{position:absolute;top:12px;left:12px;z-index:2;display:flex;gap:6px}
+.dnav button{height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.35);font-size:12px;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.35);border:1px solid currentColor}
+.dbody{overflow:auto;padding:18px 22px 22px;flex:1}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.kv div{padding:12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.kv span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kv b{font-size:16px}
+.price{padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(201,169,110,.22),rgba(201,169,110,.06));border:1px solid rgba(201,169,110,.45);margin-bottom:18px}
+.price span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.price b{display:block;font:500 38px/1.1 "Cormorant Garamond";color:#fff}
+.price small{color:var(--muted);font-size:12px}
+.h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin:4px 0 10px}
+.steps{list-style:none;display:grid;gap:8px;margin-bottom:18px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:13px;counter-increment:s}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--teal);font-size:11px;font-weight:700}
+.steps li b{white-space:nowrap}
+.steps li small{display:block;color:var(--muted);font-size:11px}
+.sim{padding:14px;border-radius:14px;border:1px dashed rgba(255,255,255,.22);margin-bottom:18px;display:grid;gap:12px}
+.sim .res{display:flex;justify-content:space-between;align-items:baseline;padding-top:8px;border-top:1px solid var(--line)}
+.sim .res b{font:500 28px "Cormorant Garamond"}
+.fine{font-size:10.5px;color:var(--muted);line-height:1.5}
+.dcta{display:grid;gap:8px;padding:14px 22px 18px;border-top:1px solid var(--line);flex:none}
+.dcta .btn{justify-content:center}
+.dcta .btn.off{opacity:.45;pointer-events:none}
+
+@media(max-width:860px){
+  #lotes{padding-top:84px}
+  .explorer{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}
+  .mapwrap{order:-1;height:62vh}
+  .side{border-right:0;border-top:1px solid var(--line)}
+  .list{max-height:60vh}
+  .detail{position:fixed;top:auto;left:0;width:100%;height:86vh;border-left:0;border-top:1px solid var(--line);border-radius:22px 22px 0 0;transform:translateY(102%)}
+  .detail.open{transform:none}
+  .tourbar{left:10px;right:64px;transform:none;overflow-x:auto;scrollbar-width:none}
+  .stagecard{display:none}
+  .legend{font-size:10px;gap:10px;padding:7px 12px}
+  .hint{bottom:56px}
+}
+
+/* ---------- payments ---------- */
+.solid{position:relative;z-index:2;background:var(--sand);color:#12333a;padding:clamp(70px,10vw,130px) clamp(18px,6vw,90px)}
+.solid .eyebrow{color:var(--teal)}
+.solid .eyebrow::before{background:var(--teal)}
+.solid h2{font-size:clamp(38px,5vw,66px);margin:16px 0 14px;color:#0c2a31}
+.solid h2 em{color:var(--teal)}
+.solid p.lead{max-width:640px;color:#4d6469}
+.paygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.pay{background:#fff;border-radius:22px;padding:26px;box-shadow:0 30px 60px -40px rgba(6,35,42,.45);position:relative;overflow:hidden}
+.pay .n{font:500 64px/1 "Cormorant Garamond";color:rgba(17,126,131,.18);position:absolute;right:18px;top:10px}
+.pay h3{font-size:15px;letter-spacing:.04em;margin:6px 0 6px;color:#0c2a31}
+.pay b{display:block;font:500 34px/1.1 "Cormorant Garamond";color:var(--teal);margin-bottom:8px}
+.pay p{font-size:13.5px;color:#5a7075}
+.etapas{margin-top:48px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.et{border-radius:18px;padding:18px;background:#0c2a31;color:#fff;cursor:pointer;transition:.3s;border:0;text-align:left}
+.et:hover{transform:translateY(-4px);background:var(--teal)}
+.et .k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.et b{display:block;font:500 30px/1.1 "Cormorant Garamond";margin:6px 0}
+.et span{font-size:12px;color:#bcd3d3;display:block}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+@media(max-width:980px){.paygrid{grid-template-columns:1fr 1fr}.etapas{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.paygrid,.etapas{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+#contacto{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:120px 18px;background:linear-gradient(180deg,rgba(6,35,42,.25),rgba(6,35,42,.9)),url(img/muelle-playa.jpg) center/cover}
+.cform{width:min(560px,100%);text-align:center}
+.cform h2{font-size:clamp(40px,6vw,74px);margin:16px 0 10px}
+.cform p{color:#dcecea}
+.cform form{display:grid;gap:10px;margin-top:26px;text-align:left}
+.cform input,.cform select{width:100%;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(4,26,31,.55);backdrop-filter:blur(10px);color:#fff;font:500 14px Montserrat}
+.cform select option{background:var(--deep)}
+.cform .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cform .btn{justify-content:center;margin-top:6px}
+footer{position:relative;z-index:2;background:#041a1f;padding:34px clamp(18px,6vw,90px);font-size:11.5px;color:var(--muted);display:grid;gap:10px}
+footer .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:45;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(0,0,0,.5)}
+.wa-fab svg{width:28px;height:28px;fill:#fff}
+body.detail-open .wa-fab{display:none}
+@media (prefers-reduced-motion:reduce){.scene.on .m{animation:none}.ticker .tk{animation:none}}
+</style>
+</head>
+<body class="has-ticker">
+
+<div class="ticker" aria-hidden="true"><div class="tk" id="ticker">Cargando disponibilidad…</div></div>
+
+<nav id="nav">
+  <a class="logo" href="#inicio" aria-label="Coral Bay Marina Club"><img src="img/logo.svg" alt="Coral Bay Marina Club"></a>
+  <div class="nav-links">
+    <a href="#ubicacion">Ubicación</a><a href="#marina">Marina</a><a href="#amenidades">Amenidades</a><a href="#lotes">Lotes</a><a href="#pagos">Formas de pago</a><a href="#contacto">Contacto</a>
+  </div>
+  <div class="nav-right">
+    <a class="btn btn-ghost" href="#contacto">Asesor</a>
+    <a class="btn btn-gold" href="#lotes">Ver lotes</a>
+  </div>
+</nav>
+
+<!-- the film: fixed scenes behind the story -->
+<div id="stage" aria-hidden="true"></div>
+<div class="grain"></div>
+<div class="rec" id="rec"><i></i><span id="recLabel">Barú · Cartagena</span><span class="tc" id="tc">00:00</span></div>
+<div id="rail"></div>
+
+<main id="story">
+  <section class="ch hero" id="inicio" data-scene="0" data-label="Inicio">
+    <div class="box reveal" style="max-width:1000px">
+      <span class="eyebrow">Barú · Cartagena de Indias</span>
+      <h1 class="serif">Tu lugar en la <em>Milla de Oro</em> de Barú</h1>
+      <p>Lotes para casas frente al mar Caribe, con marina privada y amenidades de lujo.</p>
+      <div class="ctas"><a class="btn btn-gold" href="#lotes">Explorar lotes disponibles</a><a class="btn btn-ghost" href="#ubicacion">Ver el recorrido ↓</a></div>
+    </div>
+    <div class="scroll-cue"></div>
+  </section>
+
+  <section class="ch" id="ubicacion" data-scene="1" data-label="Ubicación">
+    <div class="box panel reveal">
+      <span class="eyebrow">Ubicación</span>
+      <h2 class="serif">Una ubicación con <em>privilegios únicos</em></h2>
+      <p>A solo minutos de Cartagena de Indias, Coral Bay Marina Club se encuentra en la zona más exclusiva de Barú: la Milla de Oro. Aguas cristalinas, arena blanca y la tranquilidad del Caribe.</p>
+      <div class="chips">
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 17h18M5 17l2-6h10l2 6M7 11l1.5-4h7L17 11"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg>Acceso por tierra</span>
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M5 14l1-5h12l1 5M12 4v5"/></svg>Acceso por mar</span>
+        <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Minutos de Cartagena</span>
+      </div>
+      <div class="inset"><img src="img/mapa-ubicacion-sm.jpg" alt="Mapa: Coral Bay en Barú, cerca de Cartagena" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="ch right" id="marina" data-scene="2" data-label="Marina">
+    <div class="box reveal">
+      <span class="eyebrow">Marina privada</span>
+      <h2 class="serif">Llega a casa <em>navegando</em></h2>
+      <p>Marina privada y canales navegables que recorren el condominio. Tu lancha a pasos de tu casa, y el Caribe a la salida del canal.</p>
+      <div class="chips"><span class="chip">Canales navegables</span><span class="chip">Zona de deportes acuáticos</span><span class="chip">Portería</span></div>
+    </div>
+  </section>
+
+  <section class="ch" id="club" data-scene="3" data-label="Club de playa">
+    <div class="box reveal">
+      <span class="eyebrow">Club de playa</span>
+      <h2 class="serif">Arena blanca, <em>frente al mar</em></h2>
+      <p>Un club de playa con camastros, palmeras y vista abierta al Caribe. Volleyball y fútbol playa, zona de relajación y yoga.</p>
+    </div>
+  </section>
+
+  <section class="ch right" id="piscinas" data-scene="4" data-label="Piscinas">
+    <div class="box reveal">
+      <span class="eyebrow">Piscinas</span>
+      <h2 class="serif">Piscinas, jacuzzis <em>y solárium</em></h2>
+      <p>Piscinas para adultos y niños, jacuzzis y solárium, un bar húmedo y zona para restaurantes.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="vida" data-scene="5" data-label="Bar y restaurantes">
+    <div class="box reveal">
+      <span class="eyebrow">Vida social</span>
+      <h2 class="serif">El atardecer, <em>desde el muelle</em></h2>
+      <p>Restaurantes junto al agua, salón de eventos y rooftop. La vida de isla, con Cartagena a minutos.</p>
+    </div>
+  </section>
+
+  <section class="ch right" id="amenidades" data-scene="6" data-label="Amenidades">
+    <div class="box panel">
+      <div class="reveal"><span class="eyebrow">Amenidades</span><h2 class="serif" style="font-size:clamp(36px,4.6vw,60px)">Todo lo que <em>imaginaste</em></h2></div>
+      <ul class="amen reveal" id="amenList"></ul>
+    </div>
+  </section>
+
+  <section class="ch" id="lotes-intro" data-scene="7" data-label="Los lotes">
+    <div class="box panel reveal">
+      <span class="eyebrow">Lotes exclusivos</span>
+      <h2 class="serif">Construye tu casa <em>frente al mar</em></h2>
+      <p>Lotes desde <b id="aMin">227</b> m² hasta <b id="aMax">650</b> m². El condominio cuenta con 4 tipos de casas sugeridas, creadas para integrarse con el entorno y aprovechar la vista al mar y a los canales.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="sTotal">0</b><span>Lotes</span></div>
+        <div class="stat"><b data-count="sDisp">0</b><span>Disponibles</span></div>
+        <div class="stat"><b data-count="sEt">0</b><span>Etapas</span></div>
+      </div>
+      <div class="ctas" style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-gold" href="#lotes">Entrar al plano</a></div>
+    </div>
+  </section>
+</main>
+
+<!-- ======== LOT EXPLORER ======== -->
+<section id="lotes">
+  <div class="ex-head">
+    <div>
+      <span class="eyebrow">Masterplan interactivo</span>
+      <h2 class="serif">Elige tu lote</h2>
+    </div>
+    <div>
+      <p>Toca un lote en el plano para ver su área, precio y plan de pagos. Arrastra para moverte, usa la rueda o pellizca para acercarte.</p>
+      <span class="live" id="liveTag"><i></i> Disponibilidad</span>
+    </div>
+  </div>
+  <div class="explorer">
+    <aside class="side">
+      <div class="filters">
+        <div><div class="flabel">Etapa</div><div class="seg" id="fEtapa"></div></div>
+        <div><div class="flabel">Estado</div><div class="seg" id="fEstado"></div></div>
+        <div><div class="flabel">Área mínima <b id="vArea"></b></div><input type="range" id="fArea"></div>
+        <div><div class="flabel">Precio máximo <b id="vPrecio"></b></div><input type="range" id="fPrecio"></div>
+      </div>
+      <div class="count"><span id="count">—</span>
+        <select id="sort" aria-label="Ordenar"><option value="n">Nº de lote</option><option value="pa">Precio ↑</option><option value="pd">Precio ↓</option><option value="ad">Área ↓</option></select>
+      </div>
+      <div class="list" id="list"></div>
+    </aside>
+    <div class="mapwrap" id="mapwrap">
+      <svg id="map" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plano de lotes de Coral Bay">
+        <image href="img/plano.jpg" x="0" y="0" width="1920" height="1080"/>
+        <g id="lots"></g>
+      </svg>
+      <div class="tourbar" id="tourbar"></div>
+      <div class="stagecard panel" id="stagecard"></div>
+      <div class="mtools">
+        <button id="zin" aria-label="Acercar">+</button>
+        <button id="zout" aria-label="Alejar">−</button>
+        <button id="zfit" aria-label="Ver todo"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button id="z3d" aria-label="Vista 3D" title="Vista 3D" style="font-size:12px;font-weight:700">3D</button>
+      </div>
+      <div class="legend"><span><i class="dot disponible"></i>Disponible</span><span><i class="dot reservado"></i>Reservado</span><span><i class="dot vendido"></i>Vendido</span></div>
+      <div class="hint" id="hint">Toca un lote · arrastra para moverte</div>
+      <div id="tip"></div>
+
+      <aside class="detail" id="detail" aria-live="polite">
+        <div class="dhead">
+          <div class="dnav"><button id="dPrev">‹ Anterior</button><button id="dNext">Siguiente ›</button></div>
+          <button class="dclose" id="dClose" aria-label="Cerrar">×</button>
+          <div class="in"><span class="badge" id="dBadge"></span><h3 class="serif" id="dTitle"></h3></div>
+        </div>
+        <div class="dbody" id="dBody"></div>
+        <div class="dcta"><a class="btn btn-gold" id="dWa" target="_blank" rel="noopener">Separar este lote por WhatsApp</a><a class="btn btn-ghost" id="dInfo" href="#contacto">Pedir más información</a></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PAYMENTS ======== -->
+<section class="solid" id="pagos">
+  <span class="eyebrow">Formas de pago</span>
+  <h2 class="serif">Así de fácil es <em>separar tu lote</em></h2>
+  <p class="lead">Cada lote tiene su precio por m² según la etapa. Separas con un valor fijo, pagas la cuota inicial y el saldo se reparte en cuotas mensuales. En el plano ves el plan exacto de cada lote.</p>
+  <div class="paygrid">
+    <div class="pay"><span class="n">1</span><h3>Separación</h3><b id="pSep">$5.000.000</b><p>Aparta el lote que elegiste mientras se firma la promesa de compraventa.</p></div>
+    <div class="pay"><span class="n">2</span><h3>Cuota inicial</h3><b>30%</b><p>Del valor del lote (incluye la separación ya pagada).</p></div>
+    <div class="pay"><span class="n">3</span><h3>Saldo</h3><b>70%</b><p>Financiado en cuotas mensuales directas con el proyecto, según la etapa.</p></div>
+    <div class="pay"><span class="n">4</span><h3>Precio por m²</h3><b id="pM2">—</b><p>Varía según la etapa y la ubicación del lote dentro del condominio.</p></div>
+  </div>
+  <div class="etapas" id="etapas"></div>
+  <p class="fine" style="margin-top:22px;color:#6b7f83">Valores tomados del cotizador oficial de Coral Bay. Pueden cambiar sin previo aviso; un asesor confirma el plan y los valores al separar.</p>
+</section>
+
+<!-- ======== CONTACT ======== -->
+<section id="contacto">
+  <div class="cform">
+    <span class="eyebrow">Contacto</span>
+    <h2 class="serif">¿Quieres saber más?</h2>
+    <p>Déjanos tus datos y un asesor te escribe por WhatsApp con la información de Coral Bay.</p>
+    <form id="cf">
+      <input name="nombre" placeholder="Nombre" required autocomplete="name">
+      <div class="row">
+        <input name="tel" placeholder="Teléfono" inputmode="tel" autocomplete="tel">
+        <select name="etapa" id="cfEtapa"><option value="">Etapa de interés</option></select>
+      </div>
+      <input name="lote" id="cfLote" placeholder="Lote (opcional)">
+      <button class="btn btn-gold" type="submit">Escribir a un asesor</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="top"><img src="img/logo.svg" alt="Coral Bay Marina Club" style="height:40px;filter:brightness(0) invert(1)"><span>Milla de Oro · Barú · Cartagena de Indias, Colombia</span><a href="https://wa.me/573012202670" target="_blank" rel="noopener">WhatsApp +57 301 220 2670</a></div>
+  <div>*Las imágenes son una representación gráfica del artista de cómo lucirán y estarán ambientados los espacios. No deben entenderse como una reproducción exacta y pueden tener cambios sin previo aviso.</div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/573012202670?text=Hola%2C%20estoy%20interesado%20en%20Coral%20Bay%20Bar%C3%BA" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+(() => {
+const WA = '573012202670';
+const $ = s => document.querySelector(s);
+const fmt = n => '$' + Math.round(n).toLocaleString('es-CO');
+const fmtM = n => n >= 1e9 ? '$' + (n / 1e9).toLocaleString('es-CO', { maximumFractionDigits: 2 }) + ' mil M' : '$' + (n / 1e6).toLocaleString('es-CO', { maximumFractionDigits: 1 }) + ' M';
+const ESTADOS = { disponible: 'Disponible', reservado: 'Reservado', vendido: 'Vendido' };
+
+/* ================= THE FILM ================= */
+// Each scene: a render with its own camera move. Add `video: 'video/x.mp4'` to play a clip on top of the still.
+const SCENES = [
+  { img: 'img/piscina-mar.jpg', video: 'video/hero.mp4', move: 'push', label: 'Club de playa · Piscina' },
+  { img: 'img/aerea.jpg', video: 'video/aerea.mp4', move: 'descend', label: 'Vista aérea · Milla de Oro' },
+  { img: 'img/marina.jpg', video: 'video/marina.mp4', move: 'panL', label: 'Marina privada' },
+  { img: 'img/club-playa.jpg', video: 'video/club-playa.mp4', move: 'panR', label: 'Club de playa' },
+  { img: 'img/piscina.jpg', video: 'video/piscina.mp4', move: 'rise', label: 'Piscinas' },
+  { img: 'img/velero-restaurante.jpg', video: 'video/velero.mp4', move: 'panL', label: 'Restaurantes junto al agua' },
+  { img: 'img/terraza.jpg', move: 'push', label: 'Rooftop' },
+  { img: 'img/aerea.jpg', video: 'video/aerea.mp4', move: 'descend', label: 'Masterplan · 5 etapas' },
+];
+const stage = $('#stage');
+SCENES.forEach((s, i) => {
+  const d = document.createElement('div');
+  d.className = 'scene';
+  d.innerHTML = `<div class="m" style="background-image:url(${i === 0 ? s.img : ''});--move:${s.move}" data-src="${s.img}"></div>`;
+  if (s.video) {
+    const v = document.createElement('video');
+    Object.assign(v, { muted: true, defaultMuted: true, loop: true, playsInline: true, preload: i === 0 ? 'auto' : 'none' });
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    if (i === 0) v.poster = s.img;
+    v.dataset.src = s.video;
+    v.addEventListener('canplay', () => v.classList.add('ready'));
+    d.appendChild(v);
+  }
+  stage.appendChild(d);
+});
+const scenes = [...stage.children];
+function loadScene(i) {
+  const sc = scenes[i]; if (!sc) return;
+  const m = sc.querySelector('.m');
+  if (!m.style.backgroundImage || m.style.backgroundImage === 'url("")') m.style.backgroundImage = `url(${m.dataset.src})`;
+  const v = sc.querySelector('video');
+  if (v && !v.src) v.src = v.dataset.src;
+}
+let cur = -1, sceneStart = performance.now();
+function showScene(i) {
+  if (i === cur) return;
+  loadScene(i); loadScene(i + 1);
+  scenes.forEach((s, k) => {
+    s.classList.toggle('on', k === i);
+    const v = s.querySelector('video');
+    if (v) k === i ? v.play().catch(() => {}) : v.pause();
+  });
+  cur = i; sceneStart = performance.now();
+  $('#recLabel').textContent = SCENES[i].label;
+}
+showScene(0);
+setTimeout(() => SCENES.forEach((_, i) => loadScene(i)), 2500);
+(function tc() {
+  const s = Math.floor((performance.now() - sceneStart) / 1000);
+  $('#tc').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  requestAnimationFrame(tc);
+})();
+
+// chapters: switch the scene and bring the text in
+const chapters = [...document.querySelectorAll('.ch')];
+const rail = $('#rail');
+chapters.forEach(c => { rail.insertAdjacentHTML('beforeend', `<a href="#${c.id}"><span>${c.dataset.label}</span><i></i></a>`); });
+const railLinks = [...rail.children];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const c = e.target;
+  c.classList.add('in');
+  c.querySelectorAll('.reveal').forEach(r => r.classList.add('in'));
+  showScene(+c.dataset.scene);
+  railLinks.forEach((a, k) => a.classList.toggle('on', chapters[k] === c));
+  c.querySelectorAll('[data-count]').forEach(countUp);
+}), { threshold: 0.35 });
+chapters.forEach(c => io.observe(c));
+setTimeout(() => chapters[0].classList.add('in'), 120);
+
+// leaving the film for the explorer: hide rail/rec
+const appIO = new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle('app', e.isIntersecting)), { threshold: 0.05 });
+['#lotes', '#pagos', '#contacto'].forEach(s => appIO.observe($(s)));
+// contact uses its own photo; the explorer and payments cover the film
+addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 40), { passive: true });
+
+const AMEN = ['Marina privada y canales navegables', 'Club de playa frente al mar', 'Piscinas para adultos y niños, jacuzzis y solárium', 'Bar húmedo y zona para restaurantes', 'Salón de eventos, gimnasio y rooftop', 'Cancha de pádel, volleyball y fútbol playa', 'Sendero ecológico y circuito de jogging', 'Zona para deportes acuáticos', 'Parque de agua infantil y salón de juegos', 'Zona de relajación y yoga', 'Zona comercial', 'Portería'];
+$('#amenList').innerHTML = AMEN.map(a => `<li>${a}</li>`).join('');
+$('#amenList').querySelectorAll('li').forEach((li, i) => li.style.transitionDelay = (i * 0.09) + 's');
+
+const COUNTS = {};
+function countUp(el) {
+  if (el.dataset.done) return;
+  const to = COUNTS[el.dataset.count]; if (to == null) return;
+  el.dataset.done = 1;
+  const t0 = performance.now();
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(to * e);
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ================= LOTS ================= */
+let LOTS = [], byN = new Map(), view = [], sel = null;
+const F = { etapa: 0, estados: new Set(['disponible', 'reservado', 'vendido']), area: 0, precio: Infinity, sort: 'n' };
+
+async function loadLots() {
+  let data = null, live = false;
+  try { const r = await fetch('/api/lotes', { cache: 'no-store' }); if (r.ok) { data = await r.json(); live = true; } } catch (e) {}
+  if (!data || !data.lotes) { const r = await fetch('data/lotes.json', { cache: 'no-store' }); data = await r.json(); }
+  LOTS = data.lotes.filter(l => l.poly && l.poly.length >= 6).sort((a, b) => a.n - b.n);
+  LOTS.forEach(l => {
+    const xs = l.poly.filter((_, i) => i % 2 === 0), ys = l.poly.filter((_, i) => i % 2 === 1);
+    l.bb = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
+    l.cx = l.bb.x + l.bb.w / 2; l.cy = l.bb.y + l.bb.h / 2;
+    byN.set(l.n, l);
+  });
+  const when = new Date(data.actualizado);
+  $('#liveTag').innerHTML = `<i></i> ${live ? 'Disponibilidad en vivo' : 'Disponibilidad al ' + when.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  init();
+}
+
+const ETAPAS = () => [...new Set(LOTS.map(l => l.etapa))].sort((a, b) => a - b);
+function etapaInfo(e) {
+  const ls = LOTS.filter(l => l.etapa === e), disp = ls.filter(l => l.estado === 'disponible');
+  const xs = ls.flatMap(l => [l.bb.x, l.bb.x + l.bb.w]), ys = ls.flatMap(l => [l.bb.y, l.bb.y + l.bb.h]);
+  return {
+    e, total: ls.length, disp: disp.length, res: ls.filter(l => l.estado === 'reservado').length, sold: ls.filter(l => l.estado === 'vendido').length,
+    desde: Math.min(...(disp.length ? disp : ls).map(l => l.precio)),
+    m2: [Math.min(...ls.map(l => l.m2)), Math.max(...ls.map(l => l.m2))],
+    area: [Math.min(...ls.map(l => l.area)), Math.max(...ls.map(l => l.area))],
+    bb: { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) },
+  };
+}
+
+function init() {
+  const disp = LOTS.filter(l => l.estado === 'disponible');
+  const ets = ETAPAS();
+  Object.assign(COUNTS, { sTotal: LOTS.length, sDisp: disp.length, sEt: ets.length });
+  document.querySelectorAll('.ch.in [data-count]').forEach(countUp);
+  $('#aMin').textContent = Math.round(Math.min(...LOTS.map(l => l.area)));
+  $('#aMax').textContent = Math.round(Math.max(...LOTS.map(l => l.area)));
+  const minP = Math.min(...disp.map(l => l.precio));
+  const m2s = LOTS.map(l => l.m2);
+  $('#pM2').textContent = fmtM(Math.min(...m2s)).replace(' M', 'M') + ' – ' + fmtM(Math.max(...m2s)).replace(' M', 'M');
+  $('#pSep').textContent = fmt(LOTS[0].sep);
+  const tk = `<span><b>${disp.length}</b> lotes disponibles de ${LOTS.length}</span><span>Desde <b>${fmtM(minP)}</b></span><span>Lotes de <b>${$('#aMin').textContent}</b> a <b>${$('#aMax').textContent} m²</b></span><span>Separa con <b>${fmt(LOTS[0].sep)}</b></span><span>Cuota inicial <b>30%</b>, saldo en cuotas mensuales</span><span><b>${ets.length}</b> etapas · Marina privada · Club de playa</span>`;
+  $('#ticker').innerHTML = tk + tk;
+
+  // map polygons
+  const g = $('#lots');
+  g.innerHTML = LOTS.map(l => `<polygon class="lot ${l.estado}" data-n="${l.n}" points="${l.poly.join(' ')}"/>`).join('');
+  g.querySelectorAll('.lot').forEach(p => { p.el = p; byN.get(+p.dataset.n).el = p; });
+
+  // filters
+  $('#fEtapa').innerHTML = `<button data-e="0" class="on">Todas</button>` + ets.map(e => `<button data-e="${e}">Etapa ${e}</button>`).join('');
+  $('#fEtapa').onclick = e => { const b = e.target.closest('button'); if (!b) return; F.etapa = +b.dataset.e; setOn('#fEtapa', b); apply(); F.etapa ? flyTo(etapaInfo(F.etapa).bb, 1.25) : fit(); showStageCard(F.etapa); };
+  $('#fEstado').innerHTML = Object.entries(ESTADOS).map(([k, v]) => `<button data-s="${k}" class="on"><i class="dot ${k}"></i>${v} <small>${LOTS.filter(l => l.estado === k).length}</small></button>`).join('');
+  $('#fEstado').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = b.dataset.s; F.estados.has(s) ? F.estados.delete(s) : F.estados.add(s); b.classList.toggle('on'); apply(); };
+  const areas = LOTS.map(l => l.area), prices = LOTS.map(l => l.precio);
+  const fa = $('#fArea'); fa.min = Math.floor(Math.min(...areas)); fa.max = Math.ceil(Math.max(...areas)); fa.step = 5; fa.max = +fa.min + Math.ceil((Math.max(...areas) - fa.min) / 5) * 5; fa.value = fa.min;
+  const fp = $('#fPrecio'); fp.min = Math.floor(Math.min(...prices) / 1e6) * 1e6; fp.max = Math.ceil(Math.max(...prices) / 1e6) * 1e6; fp.step = 5e6; fp.max = +fp.min + Math.ceil((Math.max(...prices) - fp.min) / 5e6) * 5e6; fp.value = fp.max;
+  fa.oninput = () => { F.area = +fa.value; apply(); };
+  fp.oninput = () => { F.precio = +fp.value; apply(); };
+  $('#sort').onchange = e => { F.sort = e.target.value; apply(); };
+  F.area = +fa.value; F.precio = +fp.value;
+
+  // tour bar
+  $('#tourbar').innerHTML = `<button class="play" id="tourBtn">▶ Recorrido</button><button data-e="0" class="on">Todo</button>` + ets.map(e => `<button data-e="${e}">Etapa ${e}</button>`).join('');
+  $('#tourbar').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'tourBtn') return tour();
+    stopTour(); const n = +b.dataset.e;
+    F.etapa = n; setOn('#fEtapa', $(`#fEtapa [data-e="${n}"]`)); setOn('#tourbar', b, '[data-e]'); apply();
+    n ? flyTo(etapaInfo(n).bb, 1.25) : fit(); showStageCard(n);
+  };
+
+  // payments: stage cards
+  $('#etapas').innerHTML = ets.map(e => {
+    const i = etapaInfo(e);
+    return `<button class="et" data-e="${e}"><span class="k">Etapa ${e}</span><b>Desde ${fmtM(i.desde)}</b><span>${i.disp} disponibles de ${i.total}</span><span>${Math.round(i.area[0])}–${Math.round(i.area[1])} m² · ${fmtM(i.m2[0])}${i.m2[1] !== i.m2[0] ? '–' + fmtM(i.m2[1]).slice(1) : ''}/m²</span>
+      <div class="bar"><i style="width:${i.disp / i.total * 100}%;background:var(--aqua)"></i><i style="width:${i.res / i.total * 100}%;background:var(--res)"></i><i style="width:${i.sold / i.total * 100}%;background:var(--sold)"></i></div></button>`;
+  }).join('');
+  $('#etapas').onclick = e => { const b = e.target.closest('.et'); if (!b) return; $('#lotes').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $(`#tourbar [data-e="${b.dataset.e}"]`).click(), 700); };
+  $('#cfEtapa').innerHTML += ets.map(e => `<option>Etapa ${e}</option>`).join('');
+
+  apply();
+  sizeView(); fit(true);
+  // deep link: #lote-12
+  const m = location.hash.match(/lote-(\d+)/);
+  if (m && byN.get(+m[1])) setTimeout(() => { $('#lotes').scrollIntoView(); select(+m[1]); }, 300);
+}
+function setOn(wrap, btn, sel = 'button') { document.querySelectorAll(`${wrap} ${sel}`).forEach(b => b.classList.toggle('on', b === btn)); }
+
+function apply() {
+  $('#vArea').textContent = F.area + ' m²';
+  $('#vPrecio').textContent = fmtM(F.precio);
+  view = LOTS.filter(l => (!F.etapa || l.etapa === F.etapa) && F.estados.has(l.estado) && l.area >= F.area && l.precio <= F.precio);
+  const keep = new Set(view);
+  LOTS.forEach(l => l.el.classList.toggle('off', !keep.has(l)));
+  const s = { n: (a, b) => a.n - b.n, pa: (a, b) => a.precio - b.precio, pd: (a, b) => b.precio - a.precio, ad: (a, b) => b.area - a.area }[F.sort];
+  view.sort(s);
+  const d = view.filter(l => l.estado === 'disponible').length;
+  $('#count').textContent = `${view.length} lotes · ${d} disponibles`;
+  $('#list').innerHTML = view.map(l => `<div class="item${sel === l ? ' on' : ''}" data-n="${l.n}"><span class="num">${l.n}</span><div><div class="t">Lote ${l.n} · Etapa ${l.etapa}</div><div class="s">${l.area.toLocaleString('es-CO')} m² · ${fmtM(l.m2)}/m²</div></div><div class="p">${fmtM(l.precio)}<small class="st-${l.estado}">${ESTADOS[l.estado] || l.estado}</small></div></div>`).join('') || '<p style="padding:20px;color:var(--muted);font-size:13px">Ningún lote coincide con los filtros.</p>';
+}
+$('#list').onclick = e => { const it = e.target.closest('.item'); if (it) select(+it.dataset.n); };
+
+/* ---------- map camera: viewBox pan / zoom ---------- */
+const svg = $('#map'), wrap = $('#mapwrap');
+const IMG = { w: 1920, h: 1080 };
+let vb = { x: 0, y: 0, w: 1920, h: 1080 }, aspect = 16 / 9, anim = null;
+function sizeView() { const r = wrap.getBoundingClientRect(); aspect = r.width / Math.max(1, r.height); vb.h = vb.w / aspect; clamp(); draw(); }
+function clamp() {
+  const maxW = Math.max(IMG.w, IMG.h * aspect) * 1.05;
+  vb.w = Math.min(Math.max(vb.w, 140), maxW); vb.h = vb.w / aspect;
+  const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
+  // the centre may go up to the plan's edge, so a lot at the edge can still sit beside the detail drawer
+  const ncx = Math.min(Math.max(cx, 0), IMG.w);
+  const ncy = Math.min(Math.max(cy, 0), IMG.h);
+  vb.x = ncx - vb.w / 2; vb.y = ncy - vb.h / 2;
+}
+function draw() { svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+function flyTo(bb, pad = 1.6, ms = 1100) {
+  cancelAnimationFrame(anim);
+  let w = Math.max(bb.w * pad, (bb.h * pad) * aspect, 420);
+  const to = { w, h: w / aspect }; to.x = bb.x + bb.w / 2 - to.w / 2; to.y = bb.y + bb.h / 2 - to.h / 2;
+  // when the detail drawer covers the right side on desktop, shift the lot left
+  if (sel && $('#detail').classList.contains('open') && innerWidth > 860) to.x += Math.min(420, wrap.clientWidth * 0.45) / wrap.clientWidth * to.w / 2;
+  const from = { ...vb }, t0 = performance.now();
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    vb = { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: 0 };
+    vb.h = vb.w / aspect; draw();
+    if (p < 1) anim = requestAnimationFrame(step); else { clamp(); draw(); }
+  })(t0);
+}
+function fit(instant) {
+  const all = LOTS.length ? etapaInfoAll() : { x: 0, y: 0, w: IMG.w, h: IMG.h };
+  if (instant) { vb.w = Math.max(all.w * 1.25, all.h * 1.25 * aspect); vb.h = vb.w / aspect; vb.x = all.x + all.w / 2 - vb.w / 2; vb.y = all.y + all.h / 2 - vb.h / 2; clamp(); draw(); }
+  else flyTo(all, 1.25);
+}
+function etapaInfoAll() { const xs = LOTS.flatMap(l => [l.bb.x, l.bb.x + l.bb.w]), ys = LOTS.flatMap(l => [l.bb.y, l.bb.y + l.bb.h]); return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }; }
+function zoomAt(f, px, py) {
+  const r = svg.getBoundingClientRect();
+  const fx = px == null ? .5 : (px - r.left) / r.width, fy = py == null ? .5 : (py - r.top) / r.height;
+  const mx = vb.x + vb.w * fx, my = vb.y + vb.h * fy;
+  vb.w *= f; vb.h = vb.w / aspect; vb.x = mx - vb.w * fx; vb.y = my - vb.h * fy; clamp(); draw();
+}
+addEventListener('resize', () => { sizeView(); });
+svg.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(anim); stopTour(); zoomAt(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); hideHint(); }, { passive: false });
+$('#zin').onclick = () => { cancelAnimationFrame(anim); zoomAt(.7); };
+$('#zout').onclick = () => { cancelAnimationFrame(anim); zoomAt(1.4); };
+$('#zfit').onclick = () => { stopTour(); fit(); };
+$('#z3d').onclick = e => { wrap.classList.toggle('tilt'); e.currentTarget.classList.toggle('on'); };
+
+// drag + pinch
+const ptrs = new Map(); let moved = 0, pinch0 = null;
+svg.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; cancelAnimationFrame(anim); if (ptrs.size === 2) pinch0 = pinchState(); });
+svg.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return hover(e);
+  const p = ptrs.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2 && pinch0) {
+    const s = pinchState(); zoomAt(pinch0.d / s.d, s.cx, s.cy); pinch0 = s; moved += 10; return;
+  }
+  moved += Math.abs(dx) + Math.abs(dy);
+  if (moved > 4) {
+    if (!svg.hasPointerCapture(e.pointerId)) svg.setPointerCapture(e.pointerId);
+    svg.classList.add('grabbing'); stopTour(); hideHint();
+    const r = svg.getBoundingClientRect();
+    vb.x -= dx * vb.w / r.width; vb.y -= dy * vb.h / r.height; clamp(); draw();
+  }
+});
+const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; svg.classList.remove('grabbing'); };
+svg.addEventListener('pointerup', e => {
+  if (moved <= 4) { const t = document.elementFromPoint(e.clientX, e.clientY); if (t && t.classList.contains('lot')) { stopTour(); select(+t.dataset.n); } }
+  up(e);
+});
+svg.addEventListener('pointercancel', up);
+svg.addEventListener('pointerleave', () => $('#tip').style.opacity = 0);
+function pinchState() { const [a, b] = [...ptrs.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; }
+function hover(e) {
+  const tip = $('#tip'), t = e.target;
+  if (!t.classList || !t.classList.contains('lot') || e.pointerType === 'touch') { tip.style.opacity = 0; return; }
+  const l = byN.get(+t.dataset.n), r = wrap.getBoundingClientRect();
+  tip.innerHTML = `<b>Lote ${l.n} · Etapa ${l.etapa}</b>${l.area.toLocaleString('es-CO')} m² · ${fmtM(l.precio)} · <span class="st-${l.estado}">${ESTADOS[l.estado]}</span>`;
+  tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.opacity = 1;
+}
+function hideHint() { $('#hint').style.opacity = 0; }
+
+/* ---------- stage card + guided tour ---------- */
+function showStageCard(e) {
+  const c = $('#stagecard');
+  if (!e) { c.classList.remove('show'); return; }
+  const i = etapaInfo(e);
+  c.innerHTML = `<span class="eyebrow">Etapa ${e}</span><h3 class="serif">Desde ${fmtM(i.desde)}</h3><p>${i.disp} de ${i.total} lotes disponibles · ${Math.round(i.area[0])}–${Math.round(i.area[1])} m² · ${fmtM(i.m2[0])}${i.m2[1] !== i.m2[0] ? '–' + fmtM(i.m2[1]).slice(1) : ''} por m²</p>`;
+  c.classList.add('show');
+}
+let tourT = null;
+function tour() {
+  if (tourT) return stopTour();
+  closeDetail();
+  const ets = ETAPAS(); let k = 0;
+  $('#tourBtn').textContent = '❚❚ Pausar';
+  const next = () => {
+    if (k >= ets.length) { stopTour(); fit(); showStageCard(0); setOn('#tourbar', $('#tourbar [data-e="0"]'), '[data-e]'); return; }
+    const e = ets[k++];
+    setOn('#tourbar', $(`#tourbar [data-e="${e}"]`), '[data-e]');
+    flyTo(etapaInfo(e).bb, 1.2, 1600); showStageCard(e);
+    tourT = setTimeout(next, 4200);
+  };
+  fit(); tourT = setTimeout(next, 900);
+}
+function stopTour() { if (!tourT) return; clearTimeout(tourT); tourT = null; const b = $('#tourBtn'); if (b) b.textContent = '▶ Recorrido'; }
+
+/* ---------- lot detail ---------- */
+function select(n) {
+  const l = byN.get(n); if (!l) return;
+  if (sel && sel.el) sel.el.classList.remove('sel');
+  sel = l; l.el.classList.add('sel');
+  l.el.parentNode.appendChild(l.el); // on top
+  document.querySelectorAll('#list .item').forEach(it => it.classList.toggle('on', +it.dataset.n === n));
+  const it = $(`#list .item[data-n="${n}"]`), L = $('#list'); if (it) L.scrollTo({ top: it.offsetTop - L.clientHeight / 2 + it.clientHeight / 2, behavior: 'smooth' });
+  renderDetail(l);
+  $('#detail').classList.add('open'); document.body.classList.add('detail-open');
+  showStageCard(0); hideHint();
+  flyTo({ x: l.bb.x, y: l.bb.y, w: l.bb.w, h: l.bb.h }, innerWidth > 860 ? 13 : 7);
+  history.replaceState(null, '', '#lote-' + n);
+}
+function closeDetail() {
+  $('#detail').classList.remove('open'); document.body.classList.remove('detail-open');
+  if (sel && sel.el) sel.el.classList.remove('sel');
+  sel = null; document.querySelectorAll('#list .item.on').forEach(i => i.classList.remove('on'));
+}
+$('#dClose').onclick = () => { closeDetail(); history.replaceState(null, '', '#lotes'); };
+function step(d) {
+  const arr = view.length ? view : LOTS; if (!sel) return;
+  let i = arr.indexOf(sel); i = i < 0 ? 0 : (i + d + arr.length) % arr.length; select(arr[i].n);
+}
+$('#dPrev').onclick = () => step(-1);
+$('#dNext').onclick = () => step(1);
+addEventListener('keydown', e => {
+  if (!sel || /INPUT|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') $('#dClose').click();
+});
+
+function renderDetail(l) {
+  const avail = l.estado === 'disponible';
+  $('#dBadge').className = 'badge st-' + l.estado; $('#dBadge').textContent = ESTADOS[l.estado] || l.estado;
+  $('#dTitle').textContent = 'Lote ' + l.n;
+  const nCuotas = l.cuota ? Math.round(l.saldo / l.cuota) : 0;
+  const iniRest = Math.max(0, l.ini - l.sep);
+  $('#dBody').innerHTML = `
+    <div class="kv"><div><span>Etapa</span><b>${l.etapa}</b></div><div><span>Área</span><b>${l.area.toLocaleString('es-CO')} m²</b></div>
+    <div><span>Valor m²</span><b>${fmt(l.m2)}</b></div><div><span>Estado</span><b class="st-${l.estado}">${ESTADOS[l.estado] || l.estado}</b></div></div>
+    <div class="price"><span>Precio del lote</span><b>${fmt(l.precio)}</b><small>${l.area.toLocaleString('es-CO')} m² × ${fmt(l.m2)} por m² · COP</small></div>
+    <div class="h4">Plan de pagos del cotizador</div>
+    <ol class="steps">
+      <li><span>Separación<small>Para apartar el lote</small></span><b>${fmt(l.sep)}</b></li>
+      <li><span>Cuota inicial 30%<small>${fmt(l.ini)} en total, menos la separación</small></span><b>${fmt(iniRest)}</b></li>
+      <li><span>Saldo 70%<small>${l.cuota ? (nCuotas ? '≈ ' + nCuotas + ' cuotas de ' + fmt(l.cuota) + ' al mes' : 'en cuotas mensuales') : 'según el plan de la etapa'}</small></span><b>${fmt(l.saldo)}</b></li>
+    </ol>
+    <div class="h4">Simula tu propio plan</div>
+    <div class="sim">
+      <div><div class="flabel">Cuota inicial <b id="sIniV"></b></div><input type="range" id="sIni" min="30" max="100" step="5" value="30"></div>
+      <div><div class="flabel">Plazo del saldo <b id="sMesV"></b></div><input type="range" id="sMes" min="6" max="72" step="6" value="${nCuotas >= 6 ? Math.min(72, Math.round(nCuotas / 6) * 6) : 36}"></div>
+      <div class="res"><span class="fine">Cuota mensual estimada</span><b id="sRes"></b></div>
+      <div class="fine" id="sTxt"></div>
+    </div>
+    <p class="fine">Simulación ilustrativa sin intereses. Los valores salen del cotizador oficial de Coral Bay y pueden cambiar; el asesor confirma el plan exacto al separar.</p>`;
+  const sIni = $('#sIni'), sMes = $('#sMes');
+  const calc = () => {
+    const pct = +sIni.value, m = +sMes.value, ini = l.precio * pct / 100, sal = l.precio - ini;
+    $('#sIniV').textContent = pct + '% · ' + fmtM(ini);
+    $('#sMesV').textContent = pct === 100 ? 'De contado' : m + ' meses';
+    sMes.disabled = pct === 100;
+    $('#sRes').textContent = pct === 100 ? fmt(0) : fmt(sal / m);
+    $('#sTxt').textContent = pct === 100 ? 'Pagas el lote completo en la cuota inicial.' : `Separación ${fmt(l.sep)} + ${fmt(ini - l.sep)} de cuota inicial + ${m} cuotas de ${fmt(sal / m)}.`;
+  };
+  sIni.oninput = calc; sMes.oninput = calc; calc();
+  const msg = `Hola, me interesa el Lote ${l.n} de la Etapa ${l.etapa} en Coral Bay Barú (${l.area} m², ${fmt(l.precio)}). ¿Me ayudan a separarlo?`;
+  const wa = $('#dWa');
+  wa.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  wa.textContent = avail ? 'Separar este lote por WhatsApp' : (l.estado === 'reservado' ? 'Lote reservado · avísame si se libera' : 'Lote vendido');
+  wa.classList.toggle('off', l.estado === 'vendido');
+  $('#dInfo').onclick = () => { $('#cfLote').value = 'Lote ' + l.n; $('#cfEtapa').value = 'Etapa ' + l.etapa; };
+}
+
+/* ---------- contact → WhatsApp ---------- */
+$('#cf').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const txt = ['Hola, quiero información de Coral Bay Barú.', 'Nombre: ' + f.get('nombre'), f.get('tel') && 'Teléfono: ' + f.get('tel'), f.get('etapa') && 'Interés: ' + f.get('etapa'), f.get('lote') && 'Lote: ' + f.get('lote')].filter(Boolean).join('\n');
+  open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+};
+
+loadLots().catch(err => { $('#count').textContent = 'No se pudo cargar la disponibilidad'; console.error(err); });
+})();
+</script>
+</body>
+</html>
