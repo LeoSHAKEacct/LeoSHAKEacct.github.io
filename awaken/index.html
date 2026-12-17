@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awaken Heart Yoga · Colares, Sintra</title>
+<meta name="description" content="Kirtan, sound healing, meditation, ceremonies, retreats and trainings between Sintra's sacred mountain and the sea, in Colares, Portugal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#110c17;--plum:#22152a;--plum2:#2e1c37;--gold:#d9b46a;--gold2:#f0d79c;--sand:#f4ece1;--mut:rgba(244,236,225,.62);--line:rgba(217,180,106,.22);--rose:#e9a48f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night)}
+body{background:var(--night);color:var(--sand);font:300 17px/1.7 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;letter-spacing:-.01em}
+.eyebrow{font:400 12px Jost;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5vw,56px)}
+h2{font:300 clamp(44px,6.4vw,96px)/.98 "Cormorant Garamond",serif;letter-spacing:-.015em}
+h2 em{font-style:italic;color:var(--gold2)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .4s}
+header.solid{background:rgba(17,12,23,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:12px;font:400 22px "Cormorant Garamond",serif;letter-spacing:.02em}
+.logo img{width:38px;height:38px;mix-blend-mode:screen}
+header nav{display:flex;gap:28px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+header nav a{color:var(--mut);transition:color .3s}header nav a:hover{color:var(--gold2)}
+.snd{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 14px;transition:all .3s}
+.snd:hover,.snd.on{color:var(--gold2);border-color:var(--gold)}
+.snd .eq{display:flex;gap:2px;align-items:flex-end;height:12px}
+.snd .eq i{width:2px;height:3px;background:currentColor;border-radius:1px}
+.snd.on .eq i{animation:eq 1s ease-in-out infinite}
+.snd.on .eq i:nth-child(2){animation-delay:.2s}.snd.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:12px}}
+
+/* hero: the yantra opens into the room */
+.hero{height:230vh;position:relative}
+.hero .st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.hero .ph{position:absolute;inset:0;background:url(img/lights.webp) center/cover;opacity:0;transform:scale(1.15)}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,12,23,.55),rgba(17,12,23,.25) 40%,rgba(17,12,23,.9))}
+.glow{position:absolute;width:90vmin;height:90vmin;border-radius:50%;background:radial-gradient(circle,rgba(217,180,106,.28),rgba(217,180,106,0) 62%);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.65}}
+.yan{opacity:.42;position:absolute;width:min(78vmin,720px);aspect-ratio:393/403;mix-blend-mode:screen;will-change:transform,opacity}
+.yan img{width:100%;height:100%;animation:turn 120s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.htxt{position:relative;z-index:3;text-align:center;padding:0 16px}
+.htxt::before{content:"";position:absolute;inset:-20% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(17,12,23,.85),rgba(17,12,23,0))}
+.htxt h1{font:300 clamp(54px,10vw,160px)/.9 "Cormorant Garamond",serif;letter-spacing:-.02em;text-shadow:0 4px 50px rgba(17,12,23,.9)}
+.htxt h1 em{display:block;font-style:italic;color:var(--gold2)}
+.htxt h1 span{display:inline-block;opacity:0;filter:blur(12px);animation:wake 2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wake{to{opacity:1;filter:none}}
+.htxt p{margin:26px auto 0;max-width:540px;color:var(--sand);opacity:0;animation:wake 2s 1.2s forwards;text-shadow:0 2px 20px rgba(17,12,23,.9)}
+.h2txt{position:absolute;z-index:3;left:0;right:0;bottom:12vh;text-align:center;opacity:0;padding:0 16px}
+.h2txt p{font:300 clamp(28px,3.6vw,52px)/1.12 "Cormorant Garamond",serif;max-width:900px;margin:0 auto}
+.h2txt p em{color:var(--gold2)}
+.cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:wake 2s 2s forwards}
+.cue i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+section.blk{padding:clamp(90px,13vw,170px) 0;position:relative}
+
+/* place */
+.place{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.place .pics{position:relative;aspect-ratio:4/5}
+.place .pics .a{position:absolute;inset:0 18% 14% 0;border-radius:200px 200px 6px 6px;overflow:hidden}
+.place .pics .b{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:3/4;border-radius:6px;overflow:hidden;border:6px solid var(--night)}
+.place .pics img{width:100%;height:100%;object-fit:cover}
+.place p{color:var(--mut);margin-top:22px;max-width:520px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px;border-top:1px solid var(--line);padding-top:24px}
+.facts b{display:block;font:300 clamp(34px,3.4vw,48px)/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.facts span{font-size:13px;color:var(--mut)}
+
+/* offerings */
+.off{background:var(--plum)}
+.off::before{content:"";position:absolute;inset:0;background:url(img/sand.webp) center/cover;opacity:.06;mix-blend-mode:screen}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:56px;position:relative}
+.head p{max-width:420px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+.card{position:relative;border:1px solid var(--line);border-radius:220px 220px 10px 10px;overflow:hidden;background:var(--night);min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;padding:34px 30px;isolation:isolate}
+.card .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity .8s;opacity:.55}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,12,23,.15),rgba(17,12,23,.92) 70%)}
+.card:hover .bg{transform:scale(1.12);opacity:.75}
+.card .ic{width:62px;height:62px;mix-blend-mode:screen;margin-bottom:18px}
+.card h3{font:400 38px/1 "Cormorant Garamond",serif;margin-bottom:10px}
+.card p{font-size:15px;color:var(--mut)}
+.also{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;position:relative}
+.also span{border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:14px;color:var(--mut)}
+
+/* gatherings */
+.ev{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line);position:relative}
+.ev:last-of-type{border-bottom:1px solid var(--line)}
+.ev .when{font:300 clamp(54px,6vw,88px)/.9 "Cormorant Garamond",serif;color:var(--gold2);min-width:2.2em;text-align:center}
+.ev .when small{display:block;font:400 12px Jost;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin-top:8px}
+.ev h3{font:400 clamp(30px,3.2vw,46px)/1.02 "Cormorant Garamond",serif}
+.ev p{color:var(--mut);font-size:15px;margin-top:10px;max-width:620px}
+.ev .flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.ev .flow span{font-size:12px;letter-spacing:.08em;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.ev .price{font-size:13px;color:var(--mut);margin-top:12px}
+.ev .price b{color:var(--sand);font-weight:400}
+.ev .thumb{position:absolute;right:16%;top:50%;width:220px;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:none;opacity:0;transform:translate(0,-50%) scale(.6) rotate(-8deg);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);z-index:2}
+.ev .thumb img{width:100%;height:100%;object-fit:cover}
+.ev:hover .thumb{opacity:1;transform:translate(0,-50%) scale(1) rotate(0)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:13px 24px;font-size:14px;letter-spacing:.08em;transition:background .3s,color .3s;white-space:nowrap}
+.btn:hover{background:var(--gold);color:var(--night)}
+.btn.f{background:var(--gold);color:var(--night)}.btn.f:hover{background:var(--gold2)}
+.note{margin-top:26px;font-size:14px;color:var(--mut)}
+.note a{color:var(--gold2);border-bottom:1px solid var(--line)}
+
+/* breathe */
+.breathe{background:var(--plum);text-align:center;overflow:hidden}
+.orb{position:relative;width:min(70vw,440px);aspect-ratio:1;margin:50px auto 0;display:grid;place-items:center}
+.orb .r{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.orb .r:nth-child(2){inset:12%}.orb .r:nth-child(3){inset:24%}
+.orb .core{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--gold2),var(--gold) 45%,#8a5a2c);box-shadow:0 0 120px 20px rgba(217,180,106,.35);transform:scale(.55)}
+.orb .w{position:relative;font:300 clamp(26px,3vw,38px) "Cormorant Garamond",serif;font-style:italic;color:var(--night);z-index:2;transition:color 1s}
+.orb .n{position:absolute;bottom:-46px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+.breathe .go{margin-top:80px}
+
+/* kirtan */
+.kir{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.kir .lead{position:sticky;top:110px}
+.kir .lead p{color:var(--mut);margin-top:22px}
+.kir .lead .vid{margin-top:30px;border-radius:6px;overflow:hidden;aspect-ratio:16/10}
+.kir .lead .vid img{width:100%;height:100%;object-fit:cover}
+.mantras{display:grid;gap:14px}
+.mantra{border:1px solid var(--line);border-radius:14px;padding:26px 28px;text-align:left;width:100%;transition:background .4s,border-color .4s;position:relative;overflow:hidden}
+.mantra:hover,.mantra.on{border-color:var(--gold);background:rgba(217,180,106,.06)}
+.mantra b{display:block;font:400 clamp(28px,2.8vw,40px)/1.05 "Cormorant Garamond",serif;font-style:italic;color:var(--gold2)}
+.mantra span{display:block;font-size:15px;color:var(--mut);margin-top:6px}
+.mantra i{display:block;margin-bottom:8px;font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.quote{font:300 clamp(26px,2.6vw,36px)/1.25 "Cormorant Garamond",serif;margin-top:34px;padding-left:24px;border-left:1px solid var(--gold)}
+.quote small{display:block;font:400 12px Jost;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-top:14px}
+.musicians{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:15px}
+.musicians div{border-top:1px solid var(--line);padding-top:10px}
+.musicians b{display:block;font:400 22px "Cormorant Garamond",serif;color:var(--sand)}
+.musicians span{color:var(--mut);font-size:14px}
+
+/* gallery strip */
+.strip{overflow:hidden;padding:20px 0 0}
+.strip .row{display:flex;gap:16px;width:max-content;will-change:transform}
+.strip figure{height:clamp(240px,34vw,420px);border-radius:6px;overflow:hidden;flex:none}
+.strip figure:nth-child(3n+1){border-radius:200px 200px 6px 6px}
+.strip img{height:100%;width:auto;object-fit:cover}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px)}
+.contact dl{display:grid;gap:22px;margin-top:36px}
+.contact dt{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.contact dd{font:300 clamp(22px,2.2vw,30px) "Cormorant Garamond",serif}
+.contact dd a{border-bottom:1px solid var(--line);transition:border-color .3s}.contact dd a:hover{border-color:var(--gold)}
+.form{border:1px solid var(--line);border-radius:220px 220px 14px 14px;padding:clamp(80px,9vw,120px) clamp(24px,4vw,48px) 44px;background:var(--plum);text-align:center}
+.form img{width:84px;margin:0 auto 18px;mix-blend-mode:screen}
+.form h3{font:300 clamp(32px,3.2vw,44px)/1.05 "Cormorant Garamond",serif}
+.form p{color:var(--mut);font-size:15px;margin:10px 0 26px}
+.form input{width:100%;height:52px;border:1px solid var(--line);background:var(--night);border-radius:999px;padding:0 22px;color:var(--sand);font:300 16px Jost;margin-bottom:12px;outline:none}
+.form input:focus{border-color:var(--gold)}
+.form .btn{width:100%;justify-content:center;margin-top:6px}
+.form .ok{display:none;color:var(--gold2);margin-top:16px}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer em{font:italic 300 20px "Cormorant Garamond",serif;color:var(--sand)}
+
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.8,.2,1),filter 1.2s}
+.rv.on{opacity:1;transform:none;filter:none}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .place,.kir,.contact{grid-template-columns:1fr}
+  .kir .lead{position:static}
+  .cards{grid-template-columns:1fr}.card{min-height:440px}
+  .ev{grid-template-columns:1fr;gap:14px}.ev .when{text-align:left}.ev .thumb{display:none}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:520px){.musicians{grid-template-columns:1fr}.facts b{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.htxt h1 span,.htxt p,.cue{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="wrap">
+  <a class="logo" href="#top"><img src="img/yantra.png" alt="">Awaken Heart Yoga</a>
+  <nav><a href="#place">The place</a><a href="#offer">Practices</a><a href="#gather">Gatherings</a><a href="#kirtan">Kirtan</a><a href="#contact">Contact</a></nav>
+  <button class="snd" id="snd" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span><b>Sound</b></button>
+</div></header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="st">
+    <div class="ph" id="hph"></div>
+    <div class="glow"></div>
+    <div class="yan" id="yan"><img src="img/yantra.png" alt=""></div>
+    <div class="htxt" id="htxt">
+      <h1><span>Awaken</span><em><span style="animation-delay:.4s">Heart Yoga</span></em></h1>
+      <p>Evening events, kirtans, ceremonies, day immersions, retreats and trainings in Colares, between Sintra’s sacred mountain and the sea.</p>
+    </div>
+    <div class="h2txt" id="h2txt"><p>Join us in the ancient practices that nurture the <em>embodiment</em> and <em>awakening</em> of self-realisation.</p></div>
+    <div class="cue" id="cue"><span>Breathe in · scroll</span><i></i></div>
+  </div>
+</section>
+
+<section class="blk" id="place"><div class="wrap place">
+  <div class="pics rv"><div class="a"><img src="img/pose.webp" alt="A student in a restorative pose in the sunlit studio" loading="lazy"></div><div class="b"><img src="img/cliff.webp" alt="Live music on the cliffs by the sea" loading="lazy"></div></div>
+  <div class="rv">
+    <p class="eyebrow">The place</p>
+    <h2 style="margin-top:18px">Between the <em>mountain</em><br>and the sea.</h2>
+    <p>We are nestled between Sintra’s sacred mountain and the beaches of Praia Pequena and Praia Grande, with lush forest trails and cliff hikes all around. It’s a short walk to swim or surf, deep in the beauty of Portugal’s nature sanctuary.</p>
+    <div class="facts"><div><b>45′</b><span>from Lisbon airport</span></div><div><b>2</b><span>beaches within walking distance</span></div><div><b>1</b><span>sacred mountain at our back</span></div></div>
+  </div>
+</div></section>
+
+<section class="blk off" id="offer"><div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">What we offer</p><h2 style="margin-top:18px">Practices of<br>the <em>heart</em>.</h2></div><p>Every gathering moves from sound into stillness: voice, breath and body, guided by live musicians and a held, nurturing space.</p></div>
+  <div class="cards">
+    <article class="card rv"><div class="bg" style="background-image:url(img/harmonium.webp)"></div><img class="ic" src="img/i-sound.png" alt=""><h3>Sound healing</h3><p>Harmonium, tablas, violin and voice carry you into a deep sound journey, closing in awakening yoga nidra.</p></article>
+    <article class="card rv" style="transition-delay:.12s"><div class="bg" style="background-image:url(img/bodywork.webp)"></div><img class="ic" src="img/i-meditate.png" alt=""><h3>Meditation</h3><p>Breathwork, Vortex Healing and guided meditation to soften the nervous system and open the heart.</p></article>
+    <article class="card rv" style="transition-delay:.24s"><div class="bg" style="background-image:url(img/kirtan.webp)"></div><img class="ic" src="img/i-kirtan.png" alt=""><h3>Kirtan</h3><p>Call-and-response mantra singing, the heartbeat of Bhakti yoga. No experience needed, only a voice.</p></article>
+  </div>
+  <div class="also rv"><span>Cacao ceremony</span><span>Blindfolded inner dance</span><span>Yoga nidra</span><span>Fire &amp; chai</span><span>Day immersions</span><span>Retreats</span><span>Trainings</span></div>
+</div></section>
+
+<section class="blk" id="gather"><div class="wrap">
+  <div class="head rv"><div><p class="eyebrow">Gatherings</p><h2 style="margin-top:18px">Evenings to<br><em>remember</em> who we are.</h2></div><p>Our recurring evening immersions in Colares. New dates are announced on Instagram; message Chetana to save your place.</p></div>
+
+  <article class="ev rv">
+    <div class="when">Fri<small>7 – 9:30 pm</small></div>
+    <div><h3>Trance Inner Dance Ritual</h3>
+      <p>Guided through curated tribal, blindfolded trance-dance music, closing with sacred mantra kirtan. Attuned to the group field, we journey together through deep, nurturing somatic unwinding: releasing the past and opening to embodied joy.</p>
+      <div class="flow"><span>DJ dance</span><span>Blindfolded</span><span>Live music</span><span>Sound journey</span><span>Cacao ceremony</span><span>Yoga nidra</span></div>
+      <p class="price">Early bird <b>15 €</b> · later <b>20 €</b> · on the day <b>22 €</b></p></div>
+    <a class="btn" href="https://wa.me/351912410439?text=Hello%20Chetana%2C%20I%27d%20like%20to%20join%20the%20next%20Trance%20Inner%20Dance%20Ritual." target="_blank" rel="noopener">Save a place</a>
+    <div class="thumb"><img src="img/arms.webp" alt="" loading="lazy"></div>
+  </article>
+
+  <article class="ev rv">
+    <div class="when">Sat<small>From 6 pm</small></div>
+    <div><h3>Sacred Music Concert Celebration</h3>
+      <p>The evening opens with cacao and prayer into breathwork with Vortex Healing, then rises into the wave of an ecstatic kirtan concert and a deep sound journey, settling into awakening yoga nidra. We close together around the fire with chai and soup.</p>
+      <div class="flow"><span>Cacao &amp; prayer</span><span>Breathwork</span><span>Kirtan concert</span><span>Yoga nidra</span><span>Fire, chai &amp; soup</span></div>
+      <p class="price">Early bird <b>20 €</b> · later <b>25 €</b> · on the day <b>28 €</b> · all contributions go to the musicians</p></div>
+    <a class="btn" href="https://wa.me/351912410439?text=Hello%20Chetana%2C%20I%27d%20like%20to%20join%20the%20next%20Sacred%20Music%20Concert." target="_blank" rel="noopener">Save a place</a>
+    <div class="thumb"><img src="img/chidanand.webp" alt="" loading="lazy"></div>
+  </article>
+
+  <p class="note rv">Follow <a href="https://www.instagram.com/awakenheartyoga/" target="_blank" rel="noopener">@awakenheartyoga</a> for the next dates, or ask Chetana on <a href="https://wa.me/351912410439" target="_blank" rel="noopener">+351 912 410 439</a>.</p>
+</div></section>
+
+<section class="blk breathe" id="breathe"><div class="wrap">
+  <p class="eyebrow rv">A pause</p>
+  <h2 class="rv" style="margin-top:18px">Before you go on,<br><em>breathe</em> with us.</h2>
+  <div class="orb rv"><div class="r"></div><div class="r"></div><div class="r"></div><div class="core" id="core"></div><div class="w" id="bw">Breathe in</div><div class="n" id="bn">Inhale 4 · exhale 6</div></div>
+</div></section>
+
+<section class="blk" id="kirtan"><div class="wrap kir">
+  <div class="lead rv">
+    <p class="eyebrow">The sound of the soul</p>
+    <h2 style="margin-top:18px">Kirtan is the<br><em>pulse</em> of the practice.</h2>
+    <p>Before movement begins, the sound begins. The harmonium hums, the drum beats softly, and together we chant to remember who we are. Kirtan comes from the Sanskrit <em>kirtanam</em>, “to call out the name of the Divine”: a practice for everyone, born of the Bhakti movement as love became the highest form of worship.</p>
+    <div class="vid"><img src="img/lights.webp" alt="An evening kirtan by candlelight" loading="lazy"></div>
+  </div>
+  <div>
+    <div class="mantras">
+      <button class="mantra rv" data-f="110"><i>Tap to hear</i><b>Om Namah Shivaya</b><span>Invokes transformation and inner strength.</span></button>
+      <button class="mantra rv" data-f="130.81"><i>Tap to hear</i><b>Hare Krishna, Hare Rama</b><span>Awakens joy, playfulness and divine love.</span></button>
+      <button class="mantra rv" data-f="98"><i>Tap to hear</i><b>Jai Ma</b><span>Calls on the divine feminine, nurturing and protective energy.</span></button>
+    </div>
+    <p class="quote rv">When we repeat these sounds, the heart opens and we enter a meditative state where separation dissolves.<small>From our journal</small></p>
+    <div class="musicians rv">
+      <div><b>Chidanand</b><span>Mantra vocals, harmonium, electronica soundscapes</span></div>
+      <div><b>Jahvir</b><span>Violin</span></div>
+      <div><b>Ricardo Passos</b><span>Multi-percussionist</span></div>
+      <div><b>Jorge</b><span>Tablas</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="strip" aria-label="Gallery"><div class="row" id="strip">
+  <figure><img src="img/class.webp" alt="Morning class with live harmonium" loading="lazy"></figure>
+  <figure><img src="img/seated.webp" alt="A student resting after practice" loading="lazy"></figure>
+  <figure><img src="img/kirtan.webp" alt="Singing together in kirtan" loading="lazy"></figure>
+  <figure><img src="img/arms.webp" alt="Arms raised in a joyful flow" loading="lazy"></figure>
+  <figure><img src="img/bodywork.webp" alt="Hands-on bodywork" loading="lazy"></figure>
+  <figure><img src="img/studio.webp" alt="Music in the warm-lit studio" loading="lazy"></figure>
+  <figure><img src="img/harmonium.webp" alt="Harmonium and a full room" loading="lazy"></figure>
+  <figure><img src="img/nidra.webp" alt="Yoga nidra" loading="lazy"></figure>
+  <figure><img src="img/pose.webp" alt="A restorative pose" loading="lazy"></figure>
+</div></section>
+
+<section class="blk" id="contact"><div class="wrap contact">
+  <div class="rv">
+    <p class="eyebrow">Come and practise</p>
+    <h2 style="margin-top:18px">Find us in<br><em>Colares</em>.</h2>
+    <dl>
+      <div><dt>Location</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Tv.+das+Cotovias+15,+Colares,+Portugal" target="_blank" rel="noopener">Tv. das Cotovias 15, Colares, Portugal</a></dd></div>
+      <div><dt>Call us</dt><dd><a href="tel:+351911873306">+351 911 87 33 06</a></dd></div>
+      <div><dt>Email us</dt><dd><a href="mailto:awakenheartyoga@gmail.com">awakenheartyoga@gmail.com</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/awakenheartyoga/" target="_blank" rel="noopener">@awakenheartyoga</a></dd></div>
+    </dl>
+  </div>
+  <form class="form rv" id="form">
+    <img src="img/yantra.png" alt="">
+    <h3>Hear about the<br>next gathering</h3>
+    <p>New dates, retreats and trainings, a few times a season.</p>
+    <input name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+    <input name="email" type="email" required placeholder="Your email" autocomplete="email" aria-label="Your email">
+    <button class="btn f" type="submit">Subscribe</button>
+    <p class="ok" id="ok">Thank you. We’ll be in touch 🙏</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><em>Awaken Heart Yoga</em><span>Colares · Sintra · Portugal</span><span>© 2026 Awaken Heart Yoga</span></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.getElementById('hero'), yan = document.getElementById('yan'), hph = document.getElementById('hph');
+  const htxt = document.getElementById('htxt'), h2txt = document.getElementById('h2txt'), cue = document.getElementById('cue'), hdr = document.getElementById('hdr');
+  const strip = document.getElementById('strip');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  function onScroll() {
+    const y = scrollY, H = hero.offsetHeight - innerHeight, p = clamp(y / H);
+    // the yantra grows and dissolves into the candlelit room
+    yan.style.transform = `scale(${1 + p * 2.6})`;
+    yan.style.opacity = (.42 + clamp(p / .25) * .58) * (1 - clamp((p - .4) / .35));
+    hph.style.opacity = clamp((p - .25) / .45);
+    hph.style.transform = `scale(${1.15 - p * .15})`;
+    htxt.style.opacity = 1 - clamp(p / .3);
+    htxt.style.transform = `translateY(${-p * 80}px)`;
+    h2txt.style.opacity = clamp((p - .55) / .25);
+    h2txt.style.transform = `translateY(${(1 - clamp((p - .55) / .3)) * 40}px)`;
+    cue.style.visibility = p > .1 ? 'hidden' : 'visible';
+    hdr.classList.toggle('solid', y > H + innerHeight * .5);
+    // gallery drifts with the page
+    const r = strip.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) strip.style.transform = `translateX(${-(innerHeight - r.top) * .35}px)`;
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // reveals
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // breathing orb: 4 s in, 6 s out
+  const core = document.getElementById('core'), bw = document.getElementById('bw');
+  let t0 = performance.now();
+  function breathe(now) {
+    const t = ((now - t0) / 1000) % 10, inhale = t < 4;
+    const k = inhale ? t / 4 : 1 - (t - 4) / 6, e = .5 - .5 * Math.cos(Math.PI * k);
+    core.style.transform = `scale(${.55 + e * .95})`;
+    bw.textContent = inhale ? 'Breathe in' : 'Breathe out';
+    bw.style.color = e > .45 ? 'var(--night)' : 'var(--gold2)';
+    requestAnimationFrame(breathe);
+  }
+  if (!reduce) requestAnimationFrame(breathe); else core.style.transform = 'scale(1)';
+
+  // sound: a soft tanpura-like drone, and a short chant tone per mantra
+  let ctx, droneGain;
+  const audio = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)());
+  function voice(freq, gainNode, detune = 0) {
+    const o = ctx.createOscillator(), f = ctx.createBiquadFilter();
+    o.type = 'sawtooth'; o.frequency.value = freq; o.detune.value = detune;
+    f.type = 'lowpass'; f.frequency.value = 700; f.Q.value = 1.2;
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .08 + Math.random() * .1; lg.gain.value = 300; lfo.connect(lg).connect(f.frequency); lfo.start();
+    o.connect(f).connect(gainNode); o.start(); return [o, lfo];
+  }
+  let droneNodes = [];
+  const snd = document.getElementById('snd');
+  snd.onclick = () => {
+    audio();
+    if (droneGain) {
+      droneGain.gain.setTargetAtTime(0, ctx.currentTime, .6);
+      const n = droneNodes; setTimeout(() => n.forEach(o => o.stop()), 2500);
+      droneGain = null; droneNodes = []; snd.classList.remove('on'); snd.setAttribute('aria-pressed', 'false'); return;
+    }
+    droneGain = ctx.createGain(); droneGain.gain.value = 0; droneGain.connect(ctx.destination);
+    [[110, -4], [110, 5], [164.81, 0], [220, -3], [55, 2]].forEach(([f, d]) => droneNodes.push(...voice(f, droneGain, d)));
+    droneGain.gain.setTargetAtTime(.035, ctx.currentTime, 1.5);
+    snd.classList.add('on'); snd.setAttribute('aria-pressed', 'true');
+  };
+  document.querySelectorAll('.mantra').forEach(m => m.onclick = () => {
+    audio();
+    document.querySelectorAll('.mantra').forEach(x => x.classList.toggle('on', x === m));
+    const g = ctx.createGain(), now = ctx.currentTime, f = +m.dataset.f;
+    g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(.06, now + .8); g.gain.setTargetAtTime(0, now + 3.5, .9); g.connect(ctx.destination);
+    const nodes = [];
+    [[f, 0], [f * 1.5, 3], [f * 2, -4], [f * 3, 2]].forEach(([fr, d]) => nodes.push(...voice(fr, g, d)));
+    setTimeout(() => { nodes.forEach(o => o.stop()); m.classList.remove('on'); }, 8000);
+  });
+
+  // newsletter (demo: no list is connected yet)
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.getElementById('ok').style.display = 'block'; e.target.querySelector('button').textContent = 'Subscribed'; });
+})();
+</script>
+</body>
+</html>
