@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BikesDirect · Real bikes at up to 60% off</title>
+<meta name="description" content="Road, gravel, mountain, hybrid, electric, cruiser and kids bikes at up to 60% off. Free shipping to the lower 48. Trusted since 1997.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f0eb;--card:#fff;--ink:#141414;--mut:#6b6862;--line:#e1ddd5;--or:#ff8a00;--or2:#fff1de;--red:#e5342b;--green:#11652e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,36px)}
+.d{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.03em}
+.ey{font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+h2{font:800 clamp(38px,5.6vw,80px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
+
+.promo{background:var(--ink);color:#fff;font-size:13px;overflow:hidden;white-space:nowrap}
+.promo div{display:inline-flex;gap:46px;padding:9px 0;animation:mq 40s linear infinite}
+.promo b{color:var(--or);font-weight:600}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+header{position:sticky;top:0;z-index:40;background:rgba(242,240,235,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:22px;height:66px}
+.logo{font:800 24px "Bricolage Grotesque";letter-spacing:-.04em;display:flex;align-items:center;gap:8px;flex:none}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--or);display:grid;place-items:center}
+.logo i svg{width:20px;height:20px}
+.logo span{color:var(--or)}
+header nav{display:flex;gap:18px;font-size:14px;font-weight:500;flex:1;overflow:hidden}
+header nav a{color:var(--mut);white-space:nowrap;transition:color .2s}header nav a:hover{color:var(--ink)}
+.srch{position:relative;width:min(300px,30vw)}
+.srch input{width:100%;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 16px 0 40px;font-size:14px;outline:none}
+.srch input:focus{border-color:var(--ink)}
+.srch svg{position:absolute;left:14px;top:12px;width:16px;height:16px;color:var(--mut)}
+.cart{position:relative;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.cart svg{width:19px;height:19px}
+.cart b{position:absolute;top:-3px;right:-3px;background:var(--or);color:var(--ink);font-size:11px;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cart b.on{transform:scale(1)}
+
+/* hero */
+.hero{position:relative;padding:clamp(40px,6vw,80px) 0 0;overflow:hidden}
+.hero h1{font:800 clamp(56px,10.5vw,170px)/.86 "Bricolage Grotesque";letter-spacing:-.055em;position:relative;z-index:2}
+.hero h1 .o{color:var(--or)}
+.hero h1 .s{display:inline-block;position:relative}
+.hero h1 .s::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:var(--red);transform:scaleX(0);transform-origin:left;animation:strike .6s 1s cubic-bezier(.6,0,.2,1) forwards;border-radius:4px}
+@keyframes strike{to{transform:scaleX(1)}}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:2}
+.hero p{max-width:480px;font-size:clamp(16px,1.3vw,19px);color:var(--mut)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.k{background:var(--ink);color:#fff}
+.btn.o{background:var(--or);color:var(--ink)}
+.btn.l{border:1.5px solid var(--ink)}
+.btn.l:hover{background:var(--ink);color:#fff}
+.belt{margin-top:clamp(36px,5vw,60px);display:grid;gap:4px;transform:rotate(-2deg);margin-inline:-40px}
+.belt .ln{display:flex;gap:14px;width:max-content;will-change:transform}
+.belt .bk{width:clamp(180px,18vw,260px);aspect-ratio:4/3;background:#fff;border-radius:14px;display:grid;place-items:center;flex:none;padding:8px;position:relative;transition:transform .3s}
+.belt .bk:hover{transform:translateY(-6px) rotate(1deg)}
+.belt .bk img{max-height:100%;object-fit:contain}
+.belt .bk em{position:absolute;left:10px;bottom:8px;font:700 13px Inter;font-style:normal;background:var(--ink);color:#fff;border-radius:999px;padding:3px 9px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--line);margin-top:clamp(40px,6vw,70px)}
+.stats div{padding:22px 18px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font:800 clamp(28px,3vw,42px)/1 "Bricolage Grotesque";letter-spacing:-.04em}
+.stats span{font-size:13px;color:var(--mut)}
+
+section.blk{padding:clamp(70px,9vw,120px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.head p{max-width:420px;color:var(--mut)}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:var(--card);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;min-height:210px;transition:background .3s,color .3s;cursor:pointer;text-align:left}
+.cat .im{flex:1;display:grid;place-items:center;min-height:100px}
+.cat img{max-height:110px;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cat:hover img{transform:scale(1.08) translateX(6px)}
+.cat b{font:700 20px "Bricolage Grotesque";letter-spacing:-.03em}
+.cat span{font-size:12.5px;color:var(--mut)}
+.cat.big{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff}
+.cat.big img{max-height:260px;mix-blend-mode:normal;background:#fff;border-radius:12px;padding:10px}
+.cat.big b{font-size:34px}
+.cat.big span{color:rgba(255,255,255,.6)}
+
+/* finder */
+.finder{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,70px);position:relative;overflow:hidden}
+.finder::before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;border:60px solid var(--or);opacity:.14;pointer-events:none}
+.finder>*{position:relative;z-index:1}
+.finder h2{color:#fff}
+.finder p{color:rgba(255,255,255,.62);margin-top:16px;max-width:380px}
+.steps{display:flex;gap:6px;margin-top:28px}
+.steps i{height:4px;flex:1;border-radius:2px;background:rgba(255,255,255,.18);transition:background .3s}
+.steps i.on{background:var(--or)}
+.q h3{font:700 26px "Bricolage Grotesque";letter-spacing:-.03em;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;text-align:left;transition:all .2s}
+.opt:hover{border-color:var(--or);background:rgba(255,138,0,.08)}
+.opt b{display:block;font-weight:600;font-size:16px}
+.opt span{font-size:13px;color:rgba(255,255,255,.55)}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.res a{background:#fff;color:var(--ink);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;transition:transform .25s}
+.res a:hover{transform:translateY(-4px)}
+.res img{aspect-ratio:4/3;object-fit:contain}
+.res b{font-size:14px;font-weight:600;line-height:1.25}
+.res span{font:700 18px "Bricolage Grotesque"}
+.again{margin-top:16px;color:var(--or);font-weight:600;font-size:14px}
+
+/* shop */
+.shop{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start}
+.side{position:sticky;top:86px;display:grid;gap:22px}
+.side h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;font-weight:600}
+.fl{display:flex;flex-wrap:wrap;gap:6px}
+.fl button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;transition:all .15s}
+.fl button:hover{border-color:var(--ink)}
+.fl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.side input[type=range]{width:100%;accent-color:var(--or)}
+.side .pv{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.side .pv b{color:var(--ink)}
+.tb{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.tb span{font-size:14px;color:var(--mut)}
+.tb select{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pc{background:var(--card);border-radius:18px;padding:12px 12px 16px;display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s;cursor:pointer;text-align:left;animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.pc:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+.pc .im{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;border-radius:10px}
+.pc img{max-height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pc:hover img{transform:scale(1.05)}
+.off{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font:700 12px Inter;padding:4px 9px;border-radius:999px;z-index:2}
+.deal{position:absolute;top:12px;right:12px;background:var(--green);color:#fff;font:600 11px Inter;padding:4px 9px;border-radius:999px;z-index:2}
+.pc .mk{font-size:12px;color:var(--mut);margin-top:10px;font-weight:500}
+.pc h3{font:700 18px/1.15 "Bricolage Grotesque";letter-spacing:-.02em}
+.pc .sp{font-size:12.5px;color:var(--mut);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pr{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:12px}
+.pc .pr b{font:800 24px "Bricolage Grotesque";letter-spacing:-.03em}
+.pc .pr s{color:var(--mut);font-size:14px}
+.pc .pr em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:var(--green)}
+.more{display:block;margin:22px auto 0;height:48px;padding:0 28px;border-radius:999px;border:1.5px solid var(--ink);font-weight:600}
+.more:hover{background:var(--ink);color:#fff}
+.none{padding:60px;text-align:center;color:var(--mut);grid-column:1/-1}
+
+/* quick view */
+.qv{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.qv.on{display:flex}
+.qv .box{background:var(--card);border-radius:24px;max-width:960px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.2fr 1fr;animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+.qv .pic{background:#fff;display:grid;place-items:center;padding:20px;border-right:1px solid var(--line)}
+.qv .inf{padding:30px;display:flex;flex-direction:column;gap:14px}
+.qv h3{font:800 34px/1 "Bricolage Grotesque";letter-spacing:-.04em}
+.qv .pr b{font:800 40px "Bricolage Grotesque";letter-spacing:-.04em}
+.qv .pr s{color:var(--mut);margin-left:8px}
+.qv .pr em{display:inline-block;margin-left:8px;font-style:normal;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;vertical-align:middle}
+.qv dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;border-block:1px solid var(--line);padding:14px 0}
+.qv dt{color:var(--mut)}
+.qv dd{font-weight:500}
+.qv .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.qv .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.qv small{color:var(--mut);font-size:12.5px}
+
+/* parts strip */
+.parts{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.parts a{flex:0 0 240px;background:var(--card);border-radius:18px;padding:12px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;transition:transform .25s}
+.parts a:hover{transform:translateY(-4px)}
+.parts img{aspect-ratio:4/3;object-fit:contain}
+.parts b{font-size:14px;font-weight:600}
+.parts span{font:800 20px "Bricolage Grotesque"}
+.parts span s{font:400 13px Inter;color:var(--mut);margin-left:6px}
+
+/* trust */
+.trust{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.trust .ph{border-radius:24px;overflow:hidden;position:relative}
+.trust .ph img{width:100%;aspect-ratio:1000/518;object-fit:cover}
+.trust .ph blockquote{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;border-radius:16px;padding:16px 18px;font-size:15px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.trust .ph cite{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:6px}
+.pts{display:grid;gap:14px;margin-top:26px}
+.pts>div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.pts i{width:44px;height:44px;border-radius:12px;background:var(--or2);display:grid;place-items:center;font-style:normal;font-size:20px}
+.pts b{display:block;font-weight:600}
+.pts span{font-size:14px;color:var(--mut)}
+
+footer{background:var(--ink);color:rgba(255,255,255,.6);padding:60px 0 40px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr repeat(2,1fr);gap:30px}
+footer h5{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+footer a{display:block;padding:3px 0}footer a:hover{color:#fff}
+footer .logo{color:#fff;margin-bottom:12px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+@media (min-width:1101px){.cat:nth-last-child(-n+2){grid-column:span 3;flex-direction:row;align-items:center;min-height:150px}.cat:nth-last-child(-n+2) .im{order:2}}
+@media (max-width:1100px){header nav{display:none}.cats{grid-template-columns:repeat(4,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.stats div:nth-child(4){border-left:0}}
+@media (max-width:860px){
+  .finder,.trust{grid-template-columns:1fr}
+  .shop{grid-template-columns:1fr}
+  .side{position:static;display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+  .side>div{flex:none}
+  .side .fl{flex-wrap:nowrap}
+  .qv .box{grid-template-columns:1fr}.qv .pic{border-right:0;border-bottom:1px solid var(--line)}
+  footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .srch{display:none}
+  .cats{grid-template-columns:1fr 1fr}.cat.big{grid-row:auto}
+  .stats{grid-template-columns:1fr 1fr}.stats div{border-left:0;border-top:1px solid var(--line)}.stats div:nth-child(-n+2){border-top:0}.stats div:nth-child(even){border-left:1px solid var(--line)}
+  .opts{grid-template-columns:1fr}
+  .res{grid-template-columns:1fr 1fr}.res a:nth-child(3){display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:8px}
+  .pc{padding:8px 8px 12px;border-radius:14px}.pc h3{font-size:15px}.pc .pr b{font-size:19px}.pc .pr em,.pc .sp{display:none}.deal{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .s::after{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<div class="promo" aria-hidden="true"><div id="promo"></div></div>
+<header><div class="wrap">
+  <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l3 8h-7M14 5h2"/></svg></i>Bikes<span>Direct</span></a>
+  <nav id="nav"></nav>
+  <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search 197 bikes…" aria-label="Search bikes"></label>
+  <a class="cart" href="https://www.bikesdirect.com/" aria-label="Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12zM6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><b id="cartN">0</b></a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <h1>Real bikes.<br>Not <span class="s">retail</span> <span class="o">prices.</span></h1>
+  <div class="row">
+    <p>Road, gravel, mountain, electric and kids bikes at up to 60% off, shipped free to the lower 48 and up to 90% assembled. Trusted by over a million riders since 1997.</p>
+    <div class="cta"><a class="btn o" href="#finder">Find my bike</a><a class="btn l" href="#shop">Shop all deals</a></div>
+  </div>
+</div>
+<div class="belt" id="belt"><div class="ln"></div><div class="ln"></div></div>
+<div class="wrap"><div class="stats">
+  <div><b>1997</b><span>Selling bikes online since</span></div>
+  <div><b>1M+</b><span>Happy customers</span></div>
+  <div><b>A+</b><span>Rated with the BBB</span></div>
+  <div><b>4.5★</b><span>Trustpilot, 5,000+ reviews</span></div>
+  <div><b>Free</b><span>Shipping to the lower 48</span></div>
+</div></div>
+</section>
+
+<section class="blk" id="cats"><div class="wrap">
+  <div class="head rv"><div><p class="ey">Shop by ride</p><h2>Where are you<br>riding next?</h2></div><p>Every category, with how many bikes are in stock right now and the lowest price in each.</p></div>
+  <div class="cats" id="catGrid"></div>
+</div></section>
+
+<section class="blk" id="finder" style="padding-top:0"><div class="wrap">
+  <div class="finder rv">
+    <div><p class="ey">Bike finder</p><h2 style="margin-top:14px">Three questions.<br>Your bike.</h2><p>Not sure what to get? Tell us how you ride and what you want to spend, and we’ll pick from what’s in stock today.</p><div class="steps" id="steps"><i></i><i></i><i></i></div></div>
+    <div class="q" id="quiz"></div>
+  </div>
+</div></section>
+
+<section class="blk" id="shop" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><div><p class="ey">All deals</p><h2>In stock now.</h2></div><p>Prices shown against the manufacturer’s compare price. Tap any bike for its specs.</p></div>
+  <div class="shop">
+    <aside class="side">
+      <div><h4>Type</h4><div class="fl" id="fCat"></div></div>
+      <div><h4>Frame</h4><div class="fl" id="fFr"></div></div>
+      <div><h4>Suspension</h4><div class="fl" id="fSu"></div></div>
+      <div style="min-width:200px"><h4>Max price</h4><input id="fP" type="range" min="200" max="4200" step="100" value="4200"><div class="pv"><span>$200</span><b id="fPv">Any</b></div></div>
+    </aside>
+    <div>
+      <div class="tb"><span id="cnt"></span><select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="save">Biggest savings</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="pct">Highest % off</option></select></div>
+      <div class="grid" id="grid"></div>
+      <button class="more" id="more">Show more bikes</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><div><p class="ey">Doorbusters</p><h2>Parts &amp; tools.</h2></div><a class="btn l" href="https://www.bikesdirect.com/green-monday-bike-sale/" target="_blank" rel="noopener">See every deal</a></div>
+  <div class="parts rv" id="parts"></div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap trust">
+  <div class="ph rv"><img src="img/customers.webp" alt="A BikesDirect customer with his well-used bike" loading="lazy"><blockquote>“Purchased a 300HT… extremely rugged and so far in two years it hasn’t broken down at all. Ridden about 1,000 miles.”<cite>Real customer letter, Fairfax VA</cite></blockquote></div>
+  <div class="rv">
+    <p class="ey">Why buy direct</p>
+    <h2 style="margin-top:14px">Same bikes.<br>No middlemen.</h2>
+    <div class="pts">
+      <div><i>📦</i><div><b>Up to 90% assembled</b><span>Most bikes need a handlebar, pedals and a front wheel. An 11-year-old built his own; our videos walk you through it.</span></div></div>
+      <div><i>🚚</i><div><b>Fast, free shipping to the lower 48</b><span>Signature required. Alaska, Hawaii and Puerto Rico ship at extra cost.</span></div></div>
+      <div><i>★</i><div><b>A+ with the BBB, 4.5 on Trustpilot</b><span>Over a million customers and more than 5,000 reviews.</span></div></div>
+      <div><i>💬</i><div><b>Real people on live chat</b><span>Ask about sizing, shipping or parts before you buy.</span></div></div>
+    </div>
+    <div class="cta" style="margin-top:28px"><a class="btn k" href="https://www.bikesdirect.com/bikesdirect-customer-reviews-pics/" target="_blank" rel="noopener">Read customer reviews</a><a class="btn l" href="https://www.bikesdirect.com/instructionhelp.htm" target="_blank" rel="noopener">Assembly help</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l3 8h-7M14 5h2"/></svg></i>Bikes<span>Direct</span></a><p>Trusted seller since 1997. Design demo: products, prices and links come from BikesDirect’s current catalogue.</p></div>
+  <div><h5>Bikes</h5><div id="fl1"></div></div>
+  <div><h5>Help</h5><a href="https://www.bikesdirect.com/instructionhelp.htm" target="_blank" rel="noopener">Assembly</a><a href="https://www.bikesdirect.com/bikesdirect-customer-reviews-pics/" target="_blank" rel="noopener">Customer reviews</a><a href="https://www.bikesdirect.com/deals/" target="_blank" rel="noopener">All deals</a></div>
+</div></footer>
+
+<div class="qv" id="qv" role="dialog" aria-modal="true" aria-label="Bike details"><div class="box" style="position:relative" id="qvBox"></div></div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const BK = BD.bikes, PT = BD.parts;
+  const CATS = [['Road', 'road-bikes-online-sale'], ['Gravel', 'gravel-bikes-online-sale'], ['Mountain', 'mountain-bikes-online-sale'], ['Hybrid', 'hybrid-bikes-online-sale'], ['Electric', 'electric-bikes-online-sale-ebikes'], ['Women', 'womens-bikes-online-sale-ladies-bicycles'], ['Cruiser', 'cruiser-bikes-online-sale'], ['Fat', 'fat-bikes-online-sale'], ['Kids', 'kids-bikes-online-sale'], ['BMX', 'dirtjump-bmx-bikes'], ['Single speed', '']];
+  const catUrl = s => 'https://www.bikesdirect.com/' + s + '/';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const $ = n => '$' + n.toLocaleString('en-US');
+  const pct = b => b.c > b.p ? Math.round((1 - b.p / b.c) * 100) : 0;
+  const spaced = s => String(s || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace('1BY', '1×').replace(/(\d)BY(\d)/, '$1×$2');
+  const img = b => `img/${b.img}.webp`;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // promo + nav + footer links
+  const promo = ['<b>Free shipping</b> to the lower 48', 'Up to <b>60% off</b> retail', 'Trusted seller <b>since 1997</b>', '<b>A+</b> rated with the BBB', 'Bikes arrive up to <b>90% assembled</b>', '<b>4.5★</b> on Trustpilot'].map(t => `<span>${t}</span>`).join('');
+  document.getElementById('promo').innerHTML = promo + promo;
+  document.getElementById('nav').innerHTML = CATS.slice(0, 8).map(([c]) => `<a href="#shop" data-c="${c}">${c === 'Fat' ? 'Fat & snow' : c}</a>`).join('');
+  document.getElementById('fl1').innerHTML = CATS.filter(c => c[1]).map(([c, s]) => `<a href="${catUrl(s)}" target="_blank" rel="noopener">${c === 'Fat' ? 'Fat & snow' : c} bikes</a>`).join('');
+
+  /* hero belt: two rows of real bikes moving in opposite directions, faster as you scroll */
+  const pick = BK.filter(b => pct(b) >= 25 && b.cl < .04).sort((a, b) => b.c - a.c).slice(0, 28);
+  const lines = document.querySelectorAll('#belt .ln');
+  lines.forEach((ln, k) => { const set = pick.filter((_, i) => i % 2 === k).map(b => `<a class="bk" href="${b.url}" target="_blank" rel="noopener"><img src="${img(b)}" alt="${esc(b.mk + ' ' + b.m)}"><em>${$(b.p)}</em></a>`).join(''); ln.innerHTML = set + set; });
+  let off = 0, boost = 0, lastY = scrollY;
+  function belt() {
+    const dy = scrollY - lastY; lastY = scrollY; boost += (Math.abs(dy) * .6 - boost) * .1;
+    off += reduce ? 0 : .5 + boost;
+    lines.forEach((ln, k) => { const w = ln.scrollWidth / 2; const x = (off % w); ln.style.transform = `translateX(${k ? -w + x : -x}px)`; });
+    requestAnimationFrame(belt);
+  }
+  requestAnimationFrame(belt);
+
+  /* categories */
+  const inCat = c => BK.filter(b => b.cats.includes(c));
+  const catGrid = document.getElementById('catGrid');
+  catGrid.innerHTML = CATS.filter(([c]) => inCat(c).length).map(([c], i) => {
+    const list = inCat(c), lo = Math.min(...list.map(b => b.p)), hero = list.slice().sort((a, b) => (a.cl < .04 ? 0 : 1) - (b.cl < .04 ? 0 : 1) || b.c - a.c)[0];
+    return `<button class="cat${i === 0 ? ' big' : ''}" data-c="${c}"><div class="im"><img src="${img(hero)}" alt="" loading="lazy"></div><b>${c === 'Fat' ? 'Fat & snow' : c}</b><span>${list.length} in stock · from ${$(lo)}</span></button>`;
+  }).join('');
+
+  /* shop */
+  const st = { cat: '', fr: '', su: '', max: 4200, q: '', sort: 'feat', n: 24 };
+  const chips = (id, key, vals, label = v => v) => {
+    const el = document.getElementById(id);
+    el.innerHTML = [['', 'All'], ...vals.map(v => [v, label(v)])].map(([v, t]) => `<button data-v="${esc(v)}" class="${st[key] === v ? 'on' : ''}">${esc(t)}</button>`).join('');
+    el.onclick = e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.v; st.n = 24; el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); render(); };
+  };
+  const frames = [...new Set(BK.map(b => b.fr).filter(Boolean))].filter(f => f !== 'Battery');
+  chips('fCat', 'cat', CATS.map(c => c[0]).filter(c => inCat(c).length), c => c === 'Fat' ? 'Fat & snow' : c);
+  chips('fFr', 'fr', frames, spaced);
+  chips('fSu', 'su', ['Rigid', 'FrontSuspension', 'FullSuspension'], spaced);
+  function setCat(c) { st.cat = c; st.n = 24; document.querySelectorAll('#fCat button').forEach(x => x.classList.toggle('on', x.dataset.v === c)); render(); document.getElementById('shop').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+  catGrid.onclick = e => { const b = e.target.closest('.cat'); if (b) setCat(b.dataset.c); };
+  document.getElementById('nav').onclick = e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); setCat(a.dataset.c); } };
+  const fP = document.getElementById('fP');
+  fP.oninput = () => { st.max = +fP.value; document.getElementById('fPv').textContent = st.max >= 4200 ? 'Any' : 'up to ' + $(st.max); st.n = 24; render(); };
+  document.getElementById('sort').onchange = e => { st.sort = e.target.value; render(); };
+  document.getElementById('q').oninput = e => { st.q = e.target.value.trim().toLowerCase(); st.n = 24; render(); if (st.q && scrollY < document.getElementById('shop').offsetTop - 200) document.getElementById('shop').scrollIntoView({ behavior: 'smooth' }); };
+  document.getElementById('more').onclick = () => { st.n += 24; render(); };
+
+  function filtered() {
+    const r = BK.filter(b => (!st.cat || b.cats.includes(st.cat)) && (!st.fr || b.fr === st.fr) && (!st.su || b.su === st.su) && b.p <= st.max
+      && (!st.q || st.q.split(/\s+/).every(w => (b.mk + ' ' + b.m + ' ' + b.d + ' ' + b.cats.join(' ') + ' ' + b.fr).toLowerCase().includes(w))));
+    const f = { feat: (a, b) => (a.cl < .04 ? 0 : 1) - (b.cl < .04 ? 0 : 1) || (b.c - b.p) - (a.c - a.p), save: (a, b) => (b.c - b.p) - (a.c - a.p), low: (a, b) => a.p - b.p, high: (a, b) => b.p - a.p, pct: (a, b) => pct(b) - pct(a) }[st.sort];
+    return r.sort(f);
+  }
+  const card = (b, i) => `<button class="pc" data-i="${BK.indexOf(b)}" style="animation-delay:${(i % 24) * 25}ms">${pct(b) ? `<span class="off">−${pct(b)}%</span>` : ''}${b.sale ? '<span class="deal">Holiday deal</span>' : ''}
+    <div class="im"><img src="${img(b)}" alt="${esc(b.mk + ' ' + b.m)}" loading="lazy"></div>
+    <span class="mk">${esc(b.mk)}</span><h3>${esc(b.m)}</h3><span class="sp">${esc(b.d)}</span>
+    <span class="pr"><b>${$(b.p)}</b>${b.c > b.p ? `<s>${$(b.c)}</s><em>Save ${$(b.c - b.p)}</em>` : ''}</span></button>`;
+  function render() {
+    const r = filtered();
+    document.getElementById('grid').innerHTML = r.length ? r.slice(0, st.n).map(card).join('') : '<div class="none">No bikes match. Try a higher price or fewer filters.</div>';
+    document.getElementById('cnt').textContent = `${r.length} bike${r.length === 1 ? '' : 's'}${st.cat ? ' · ' + (st.cat === 'Fat' ? 'Fat & snow' : st.cat) : ''}`;
+    document.getElementById('more').style.display = st.n < r.length ? '' : 'none';
+  }
+  render();
+
+  /* quick view */
+  const qv = document.getElementById('qv'), qvBox = document.getElementById('qvBox');
+  let cart = 0;
+  function open(b) {
+    const rows = [['Type', b.cats.join(', ')], ['Frame', spaced(b.fr)], ['Gearing', spaced(b.dt)], ['Suspension', spaced(b.su)], ['Handlebar', spaced(b.hb)], ['Rider', b.age ? b.age.replace('to', '–').replace('YO', ' yrs') : '']].filter(r => r[1]);
+    qvBox.innerHTML = `<button class="x" aria-label="Close">×</button><div class="pic"><img src="${img(b)}" alt="${esc(b.mk + ' ' + b.m)}"></div>
+      <div class="inf"><span class="ey">${esc(b.mk)}</span><h3>${esc(b.m)}</h3><div class="pr"><b>${$(b.p)}</b>${b.c > b.p ? `<s>${$(b.c)}</s><em>−${pct(b)}%</em>` : ''}</div>
+      <p style="color:var(--mut)">${esc(b.d)}</p><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      <div class="acts"><a class="btn o" href="${b.url}" target="_blank" rel="noopener" id="buy">Choose size &amp; buy</a></div><small>Free shipping to the lower 48 · up to 90% assembled</small></div>`;
+    qv.classList.add('on'); document.body.style.overflow = 'hidden';
+    qvBox.querySelector('#buy').addEventListener('click', () => { cart++; const n = document.getElementById('cartN'); n.textContent = cart; n.classList.add('on'); });
+  }
+  const close = () => { qv.classList.remove('on'); document.body.style.overflow = ''; };
+  document.getElementById('grid').onclick = e => { const c = e.target.closest('.pc'); if (c) open(BK[+c.dataset.i]); };
+  qv.onclick = e => { if (e.target === qv || e.target.closest('.x')) close(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  /* finder */
+  const QS = [
+    ['Where will you ride most?', [['Road', 'Paved roads, fast', 'Road'], ['Gravel', 'Roads, dirt and adventure', 'Gravel'], ['Mountain', 'Trails and singletrack', 'Mountain'], ['Hybrid', 'Commuting and errands', 'Hybrid'], ['Cruiser', 'Beach and boardwalk', 'Cruiser'], ['Kids', 'For a young rider', 'Kids']]],
+    ['What matters most?', [['Lightest', 'Carbon or titanium frame', 'light'], ['Comfort', 'Suspension or upright fit', 'comfort'], ['Simple', 'Few gears, low upkeep', 'simple'], ['Best value', 'Biggest discount', 'value']]],
+    ['Your budget?', [['Under $500', '', 500], ['$500 – $1,000', '', 1000], ['$1,000 – $2,000', '', 2000], ['No limit', '', 99999]]],
+  ];
+  const ans = [], quiz = document.getElementById('quiz'), steps = document.querySelectorAll('#steps i');
+  function ask(k) {
+    steps.forEach((s, i) => s.classList.toggle('on', i <= k));
+    if (k < QS.length) {
+      const [t, o] = QS[k];
+      quiz.innerHTML = `<h3>${t}</h3><div class="opts">${o.map(([a, b, v], i) => `<button class="opt" data-i="${i}"><b>${a}</b>${b ? `<span>${b}</span>` : ''}</button>`).join('')}</div>`;
+      quiz.querySelectorAll('.opt').forEach(b => b.onclick = () => { ans[k] = o[+b.dataset.i][2]; ask(k + 1); });
+      return;
+    }
+    const [cat, want, max] = ans, lo = max === 1000 ? 500 : max === 2000 ? 1000 : 0;
+    let r = BK.filter(b => b.cats.includes(cat) && b.p <= max && b.p >= lo);
+    if (!r.length) r = BK.filter(b => b.cats.includes(cat)).sort((a, b) => Math.abs(a.p - max) - Math.abs(b.p - max));
+    const score = b => want === 'light' ? (/Carbon|Titanium/.test(b.fr) ? 2 : 0) + pct(b) / 100
+      : want === 'comfort' ? (b.su !== 'Rigid' ? 1 : 0) + (b.hb !== 'DropBar' ? 1 : 0) + pct(b) / 100
+      : want === 'simple' ? (/Single|1 Gear|7 Speed|1BY/.test(b.dt) ? 2 : 0) + pct(b) / 100 : pct(b);
+    r = r.sort((a, b) => score(b) - score(a) + (a.cl < .04 ? .5 : 0) - (b.cl < .04 ? .5 : 0)).slice(0, 3);
+    quiz.innerHTML = `<h3>Your top picks</h3><div class="res">${r.map(b => `<a href="${b.url}" target="_blank" rel="noopener"><img src="${img(b)}" alt=""><b>${esc(b.mk + ' ' + b.m)}</b><span>${$(b.p)}</span></a>`).join('')}</div><button class="again" id="again">← Start again</button>`;
+    document.getElementById('again').onclick = () => { ans.length = 0; ask(0); };
+  }
+  ask(0);
+
+  /* parts */
+  document.getElementById('parts').innerHTML = PT.sort((a, b) => pct(b) - pct(a)).map(b => `<a href="${b.url}" target="_blank" rel="noopener"><img src="${img(b)}" alt="${esc(b.m)}" loading="lazy"><b>${esc(b.d.replace(/^(CYBERSALE|HOLIDAY DEAL)\s*(Deal)?\s*/i, '').replace(/,?\s*(\+?\s*)?FREE Ship.*$/i, ''))}</b><span>${$(b.p)}<s>${$(b.c)}</s></span></a>`).join('');
+
+  /* reveals */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
