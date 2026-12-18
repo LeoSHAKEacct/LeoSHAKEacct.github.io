@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disk Prices · Storage ranked by price per TB</title>
+<meta name="description" content="Hard drives, SSDs and memory cards ranked by price per terabyte.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3ef;--card:#fffefb;--ink:#121212;--mut:#6c6b66;--line:#dedcd4;--acc:#00b25d;--acc2:#e7f8ee;--hot:#ff5a1f;--bar:#121212;--sh:0 1px 0 rgba(0,0,0,.04)}
+:root[data-theme=dark]{--bg:#0d0e0f;--card:#151718;--ink:#ecebe6;--mut:#8d8f8c;--line:#26292b;--acc:#2be080;--acc2:#0f2a1c;--hot:#ff7a45;--bar:#ecebe6;--sh:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0e0f;--card:#151718;--ink:#ecebe6;--mut:#8d8f8c;--line:#26292b;--acc:#2be080;--acc2:#0f2a1c;--hot:#ff7a45;--bar:#ecebe6;--sh:none}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.mark svg{width:28px;height:28px}
+.mark span{color:var(--mut);font-weight:500}
+.tools{display:flex;align-items:center;gap:10px}
+.sel{height:38px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 10px;font-size:14px;cursor:pointer}
+.ic{width:38px;height:38px;border:1px solid var(--line);background:var(--card);border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.ic svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(30px,4vw,48px)}
+.hero h1{font-size:clamp(40px,7.4vw,108px);line-height:.92;letter-spacing:-.045em;font-weight:800;max-width:14ch}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--acc2) 62%);color:var(--acc)}
+.hero p{max-width:560px;color:var(--mut);font-size:clamp(16px,1.3vw,18px);margin-top:20px}
+.best{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(30px,4vw,46px)}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;cursor:pointer;transition:transform .25s,border-color .25s;box-shadow:var(--sh);text-align:left;width:100%}
+.tile:hover{transform:translateY(-3px);border-color:var(--ink)}
+.tile small{font:500 11px "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tile b{display:block;font:600 clamp(30px,3.4vw,46px)/1 "IBM Plex Mono";letter-spacing:-.04em;margin:10px 0 6px}
+.tile b span{font-size:.42em;color:var(--mut);letter-spacing:0;margin-left:2px}
+.tile p{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .sp{height:30px;margin-top:10px}
+
+.demo{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:500 12px "IBM Plex Mono";color:var(--hot);border:1px dashed var(--hot);border-radius:999px;padding:5px 12px}
+
+/* filter bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:12px}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.grp>span{font:500 11px "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:2px}
+.chip{height:32px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 12px;font-size:13px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sep{width:1px;height:24px;background:var(--line)}
+.q{flex:1;min-width:160px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px;font-size:14px;outline:none}
+.q:focus{border-color:var(--ink)}
+.rng{display:flex;align-items:center;gap:8px;font:400 13px "IBM Plex Mono";color:var(--mut)}
+.rng input{accent-color:var(--acc);width:120px}
+.rng b{color:var(--ink);font-weight:500;min-width:52px}
+
+/* layout */
+.main{display:grid;grid-template-columns:1fr 340px;gap:24px;padding:24px 0 80px;align-items:start}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:400 13px "IBM Plex Mono";color:var(--mut)}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.r{display:grid;grid-template-columns:34px 170px 92px 80px minmax(0,1fr) 40px;gap:14px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);transition:background .15s}
+.r.h{border-top:0;font:500 11px "IBM Plex Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding-block:12px}
+.r.h button{background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-align:left}
+.r.h button.on{color:var(--ink)}
+a.r:hover{background:var(--acc2)}
+.rk{font:500 12px "IBM Plex Mono";color:var(--mut)}
+.ptb{display:flex;flex-direction:column;gap:5px}
+.ptb b{font:600 18px "IBM Plex Mono";letter-spacing:-.03em}
+.ptb b small{font-size:11px;color:var(--mut);font-weight:400;letter-spacing:0}
+.ptb i{display:block;height:4px;border-radius:2px;background:var(--bar);opacity:.85;transform-origin:left;animation:grow .6s cubic-bezier(.2,.8,.2,1) both}
+.r.top .ptb i{background:var(--acc);opacity:1}
+.r.top .ptb b{color:var(--acc)}
+@keyframes grow{from{transform:scaleX(0)}}
+.pr{font:500 14px "IBM Plex Mono"}
+.cap{font:600 14px "IBM Plex Mono"}
+.nm{min-width:0}
+.nm div{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+.tags span{font:500 10.5px "IBM Plex Mono";letter-spacing:.03em;padding:1px 7px;border-radius:5px;border:1px solid var(--line);color:var(--mut)}
+.tags .smr{color:var(--hot);border-color:color-mix(in srgb,var(--hot) 40%,transparent)}
+.tags .used{background:color-mix(in srgb,var(--hot) 12%,transparent);color:var(--hot);border-color:transparent}
+.go{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;transition:all .15s}
+a.r:hover .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go svg{width:14px;height:14px}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.more{display:block;width:100%;margin-top:12px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;cursor:pointer;font-weight:500}
+.more:hover{border-color:var(--ink)}
+
+/* side */
+aside{position:sticky;top:76px;display:grid;gap:16px}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.pn h3{font-size:15px;font-weight:700;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline}
+.pn h3 small{font:400 11px "IBM Plex Mono";color:var(--mut)}
+#sc{width:100%;height:230px;display:block;margin-top:10px;cursor:crosshair}
+.tip{font:400 12px "IBM Plex Mono";color:var(--mut);min-height:36px;margin-top:6px}
+.tip b{color:var(--ink);font-weight:500}
+.calc{display:grid;gap:10px;margin-top:12px}
+.calc label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.calc label b{font:500 13px "IBM Plex Mono";color:var(--ink)}
+.calc input[type=range]{width:100%;accent-color:var(--acc)}
+.calc .out{border-top:1px dashed var(--line);padding-top:12px;font-size:13px;color:var(--mut)}
+.calc .out b{display:block;font:600 26px "IBM Plex Mono";color:var(--ink);letter-spacing:-.03em}
+.gl{display:grid;gap:12px;margin-top:10px;font-size:13.5px;color:var(--mut)}
+.gl b{color:var(--ink);font-weight:600}
+
+footer{border-top:1px solid var(--line);padding:28px 0 50px;font-size:13px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:1060px){.main{grid-template-columns:1fr}aside{position:static;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
+@media (max-width:760px){
+  .best{grid-template-columns:1fr 1fr;gap:10px}.tile{min-width:0;padding:14px}.tile b{font-size:26px}.tile small{font-size:10px}
+  aside{grid-template-columns:1fr}
+  .r{grid-template-columns:1fr auto;gap:4px 12px;padding:14px}
+  .r.h{display:none}
+  .rk,.go{display:none}
+  .ptb{grid-column:2;grid-row:1 / span 2;text-align:right;align-items:flex-end;width:110px}
+  .ptb i{width:100%}
+  .nm{grid-column:1;grid-row:1}
+  .pr,.cap{grid-row:2;font-size:13px;color:var(--mut)}
+  .cap{grid-column:1;justify-self:start}
+  .pr{grid-column:1;justify-self:start;margin-left:70px}
+  .sep{display:none}
+  .bar .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .grp{flex-wrap:nowrap}
+  .q{min-width:140px;flex:none}
+  .mark span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="mark" href="#"><svg viewBox="0 0 28 28" fill="none"><rect x="1" y="1" width="26" height="26" rx="7" fill="currentColor"/><circle cx="14" cy="14" r="7.5" stroke="var(--bg)" stroke-width="2"/><circle cx="14" cy="14" r="2" fill="var(--bg)"/><path d="M14 14l6.5-6.5" stroke="var(--acc)" stroke-width="2" stroke-linecap="round"/></svg>diskprices<span>.com</span></a>
+  <div class="tools">
+    <select class="sel" id="cc" aria-label="Country"></select>
+    <button class="ic" id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Storage, ranked by <em>price per terabyte</em>.</h1>
+  <p>Every hard drive, SSD and memory card we track, sorted by what you actually pay for each terabyte. Filter by type, capacity and condition, then buy where it’s cheapest.</p>
+  <span class="demo">● Design demo · example prices</span>
+  <div class="best" id="best"></div>
+</div></section>
+
+<div class="bar"><div class="wrap">
+  <div class="grp" id="type"><span>Type</span></div>
+  <div class="sep"></div>
+  <div class="grp" id="cond"><span>Condition</span></div>
+  <div class="sep"></div>
+  <label class="rng">≥ <input id="cap" type="range" min="0" max="8" step="1" value="0"><b id="capv">any</b></label>
+  <input class="q" id="q" type="search" placeholder="Search: IronWolf, 990 Pro, NVMe…" aria-label="Search drives">
+</div></div>
+
+<div class="wrap main">
+  <div>
+    <div class="meta"><span id="count"></span><span id="upd"></span></div>
+    <div class="tbl" id="tbl"></div>
+    <button class="more" id="more">Show more</button>
+  </div>
+  <aside>
+    <div class="pn"><h3>Price per TB vs capacity <small id="scn"></small></h3><canvas id="sc"></canvas><div class="tip" id="tip">Hover a dot to see the drive. Larger drives usually cost less per TB.</div></div>
+    <div class="pn"><h3>How much will it cost?</h3>
+      <div class="calc">
+        <label>I need <b id="needv">20 TB</b></label><input id="need" type="range" min="1" max="200" value="20">
+        <label>Redundancy <b id="redv">none</b></label><input id="red" type="range" min="0" max="2" value="0">
+        <div class="out">Cheapest way with the current filters<b id="tot">—</b><span id="how"></span></div>
+      </div></div>
+    <div class="pn"><h3>Before you buy</h3>
+      <div class="gl">
+        <p><b>CMR vs SMR.</b> SMR hard drives pack data tighter but slow down badly on long writes. Avoid them for NAS and RAID.</p>
+        <p><b>Renewed and used.</b> Often half the price per TB. Check the warranty and the seller’s return window.</p>
+        <p><b>External drives</b> are often the cheapest way to get a big internal disk, by taking it out of the case. That usually voids the warranty.</p>
+      </div></div>
+  </aside>
+</div>
+
+<footer><div class="wrap"><span>diskprices.com · prices from Amazon, ranked by cost per terabyte.</span><span>Design demo. Prices shown here are examples, not live data.</span></div></footer>
+
+<script>
+(() => {
+  // Example catalogue (USD). The live site would load current Amazon prices instead.
+  // [name, type, capacity TB, price USD, condition, form, interface, tech]
+  const RAW = [
+    ['Seagate Exos X24', 'HDD', 24, 389, 'New', '3.5"', 'SATA', 'CMR'], ['Seagate Exos X20 (renewed)', 'HDD', 20, 229, 'Renewed', '3.5"', 'SATA', 'CMR'],
+    ['WD Ultrastar DC HC560', 'HDD', 20, 279, 'New', '3.5"', 'SATA', 'CMR'], ['Seagate IronWolf Pro', 'HDD', 22, 399, 'New', '3.5"', 'SATA', 'CMR'],
+    ['WD Red Plus', 'HDD', 12, 239, 'New', '3.5"', 'SATA', 'CMR'], ['WD Red Plus', 'HDD', 8, 169, 'New', '3.5"', 'SATA', 'CMR'],
+    ['Seagate IronWolf', 'HDD', 8, 159, 'New', '3.5"', 'SATA', 'CMR'], ['Toshiba MG10', 'HDD', 20, 299, 'New', '3.5"', 'SATA', 'CMR'],
+    ['Toshiba N300', 'HDD', 18, 309, 'New', '3.5"', 'SATA', 'CMR'], ['Seagate BarraCuda', 'HDD', 8, 129, 'New', '3.5"', 'SATA', 'SMR'],
+    ['Seagate BarraCuda', 'HDD', 4, 74, 'New', '3.5"', 'SATA', 'SMR'], ['WD Blue', 'HDD', 2, 54, 'New', '3.5"', 'SATA', 'CMR'],
+    ['HGST Ultrastar He10 (used)', 'HDD', 10, 69, 'Used', '3.5"', 'SATA', 'CMR'], ['Seagate Exos X16 (used)', 'HDD', 14, 109, 'Used', '3.5"', 'SATA', 'CMR'],
+    ['WD Purple Pro', 'HDD', 14, 279, 'New', '3.5"', 'SATA', 'CMR'], ['Seagate SkyHawk AI', 'HDD', 16, 319, 'New', '3.5"', 'SATA', 'CMR'],
+    ['WD Elements Desktop', 'External HDD', 22, 349, 'New', '3.5"', 'USB', 'CMR'], ['WD Elements Desktop', 'External HDD', 16, 249, 'New', '3.5"', 'USB', 'CMR'],
+    ['Seagate Expansion Desktop', 'External HDD', 20, 279, 'New', '3.5"', 'USB', 'CMR'], ['WD My Book', 'External HDD', 18, 299, 'New', '3.5"', 'USB', 'CMR'],
+    ['Seagate Portable', 'External HDD', 5, 119, 'New', '2.5"', 'USB', 'SMR'], ['WD My Passport', 'External HDD', 5, 129, 'New', '2.5"', 'USB', 'SMR'],
+    ['Toshiba Canvio Basics', 'External HDD', 4, 99, 'New', '2.5"', 'USB', 'SMR'],
+    ['Samsung 990 Pro', 'SSD', 4, 289, 'New', 'M.2', 'NVMe', 'TLC'], ['Samsung 990 Pro', 'SSD', 2, 159, 'New', 'M.2', 'NVMe', 'TLC'],
+    ['WD Black SN850X', 'SSD', 4, 259, 'New', 'M.2', 'NVMe', 'TLC'], ['WD Black SN850X', 'SSD', 2, 139, 'New', 'M.2', 'NVMe', 'TLC'],
+    ['Crucial P3 Plus', 'SSD', 4, 219, 'New', 'M.2', 'NVMe', 'QLC'], ['Crucial T500', 'SSD', 2, 135, 'New', 'M.2', 'NVMe', 'TLC'],
+    ['Teamgroup MP44', 'SSD', 8, 589, 'New', 'M.2', 'NVMe', 'QLC'], ['Samsung 870 QVO', 'SSD', 8, 579, 'New', '2.5"', 'SATA', 'QLC'],
+    ['Samsung 870 EVO', 'SSD', 4, 279, 'New', '2.5"', 'SATA', 'TLC'], ['Crucial MX500', 'SSD', 2, 129, 'New', '2.5"', 'SATA', 'TLC'],
+    ['Kingston NV3', 'SSD', 2, 109, 'New', 'M.2', 'NVMe', 'QLC'], ['SK hynix Platinum P41', 'SSD', 2, 149, 'New', 'M.2', 'NVMe', 'TLC'],
+    ['Solidigm P44 Pro', 'SSD', 2, 129, 'New', 'M.2', 'NVMe', 'TLC'], ['Micron 7450 Pro (used)', 'SSD', 7.68, 449, 'Used', 'U.3', 'NVMe', 'TLC'],
+    ['Samsung T7 Shield', 'External SSD', 4, 279, 'New', 'Portable', 'USB', 'TLC'], ['Samsung T9', 'External SSD', 2, 179, 'New', 'Portable', 'USB', 'TLC'],
+    ['Crucial X10 Pro', 'External SSD', 4, 269, 'New', 'Portable', 'USB', 'TLC'], ['SanDisk Extreme Portable', 'External SSD', 4, 299, 'New', 'Portable', 'USB', 'TLC'],
+    ['Crucial X9', 'External SSD', 2, 129, 'New', 'Portable', 'USB', 'QLC'],
+    ['Samsung PRO Plus microSD', 'microSD', 1, 99, 'New', 'microSD', 'UHS-I', ''], ['SanDisk Extreme microSD', 'microSD', 1, 109, 'New', 'microSD', 'UHS-I', ''],
+    ['Samsung EVO Select microSD', 'microSD', .512, 39, 'New', 'microSD', 'UHS-I', ''], ['SanDisk Ultra microSD', 'microSD', .256, 19, 'New', 'microSD', 'UHS-I', ''],
+    ['SanDisk Extreme PRO SD', 'SD', .512, 59, 'New', 'SD', 'UHS-I', ''], ['Lexar Professional SD', 'SD', 1, 129, 'New', 'SD', 'UHS-II', ''],
+    ['Samsung FIT Plus', 'USB flash', .256, 24, 'New', 'Flash', 'USB', ''], ['SanDisk Ultra Flair', 'USB flash', .512, 44, 'New', 'Flash', 'USB', ''],
+  ];
+  // Approximate price levels per Amazon store, relative to US, for the demo only.
+  const STORES = { us: ['🇺🇸 US', 'USD', 1, 'amazon.com'], uk: ['🇬🇧 UK', 'GBP', .86, 'amazon.co.uk'], de: ['🇩🇪 DE', 'EUR', .98, 'amazon.de'], fr: ['🇫🇷 FR', 'EUR', 1.02, 'amazon.fr'], es: ['🇪🇸 ES', 'EUR', 1.03, 'amazon.es'], it: ['🇮🇹 IT', 'EUR', 1.04, 'amazon.it'], ca: ['🇨🇦 CA', 'CAD', 1.42, 'amazon.ca'], au: ['🇦🇺 AU', 'AUD', 1.62, 'amazon.com.au'], jp: ['🇯🇵 JP', 'JPY', 155, 'amazon.co.jp'], in: ['🇮🇳 IN', 'INR', 88, 'amazon.in'] };
+  const TYPES = ['HDD', 'External HDD', 'SSD', 'External SSD', 'microSD', 'SD', 'USB flash'];
+  const CONDS = ['New', 'Renewed', 'Used'];
+  const CAPS = [0, .5, 1, 2, 4, 8, 12, 16, 20];
+
+  let store = 'us', types = new Set(['HDD', 'External HDD']), conds = new Set(CONDS), minCap = 0, q = '', sort = 'ptb', dir = 1, shown = 30;
+  try { const s = localStorage.getItem('dp-store'); if (s && STORES[s]) store = s; } catch (e) {}
+
+  const fmt = (v, dec) => { const [, cur] = STORES[store]; return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur, maximumFractionDigits: cur === 'JPY' || cur === 'INR' ? 0 : dec }).format(v); };
+  const capTxt = c => c >= 1 ? (Number.isInteger(c) ? c : c.toFixed(2).replace(/0+$/, '')) + ' TB' : Math.round(c * 1000) + ' GB';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const D = RAW.map(([n, t, c, p, cond, form, intf, tech], i) => ({ i, n, t, c, p, cond, form, intf, tech, key: [n, t, form, intf, tech, cond].join(' ').toLowerCase() }));
+  const price = d => d.p * STORES[store][2];
+  const ptb = d => price(d) / d.c;
+  const link = d => `https://www.${STORES[store][3]}/s?k=${encodeURIComponent(d.n.replace(/\s*\(.*\)/, '') + ' ' + capTxt(d.c))}`;
+
+  /* controls */
+  const cc = document.getElementById('cc');
+  cc.innerHTML = Object.entries(STORES).map(([k, v]) => `<option value="${k}">${v[0]} · ${v[1]}</option>`).join('');
+  cc.value = store;
+  cc.onchange = () => { store = cc.value; try { localStorage.setItem('dp-store', store); } catch (e) {} render(); };
+  const mkChips = (id, list, set) => {
+    const g = document.getElementById(id);
+    g.insertAdjacentHTML('beforeend', list.map(v => `<button class="chip${set.has(v) ? ' on' : ''}" data-v="${v}">${v}</button>`).join(''));
+    g.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const v = b.dataset.v;
+      if (e.shiftKey || e.metaKey) { set.has(v) ? set.delete(v) : set.add(v); } else if (set.size === 1 && set.has(v)) { list.forEach(x => set.add(x)); } else { set.has(v) && set.size > 1 ? set.delete(v) : set.add(v); }
+      g.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', set.has(c.dataset.v))); shown = 30; render(); });
+  };
+  mkChips('type', TYPES, types); mkChips('cond', CONDS, conds);
+  const capEl = document.getElementById('cap');
+  capEl.oninput = () => { minCap = CAPS[+capEl.value]; document.getElementById('capv').textContent = minCap ? capTxt(minCap) : 'any'; shown = 30; render(); };
+  document.getElementById('q').oninput = e => { q = e.target.value.trim().toLowerCase(); shown = 30; render(); };
+  document.getElementById('more').onclick = () => { shown += 30; render(); };
+
+  // theme
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('dp-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('theme').onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('dp-theme', root.dataset.theme); } catch (e) {} drawScatter();
+  };
+
+  function list() {
+    const r = D.filter(d => types.has(d.t) && conds.has(d.cond) && d.c >= minCap && (!q || q.split(/\s+/).every(w => d.key.includes(w))));
+    const val = d => sort === 'ptb' ? ptb(d) : sort === 'price' ? price(d) : sort === 'cap' ? d.c : d.n;
+    return r.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir; });
+  }
+
+  /* best tiles */
+  function renderBest() {
+    const groups = [['HDD', 'Internal HDD'], ['External HDD', 'External HDD'], ['SSD', 'Internal SSD'], ['External SSD', 'External SSD']];
+    document.getElementById('best').innerHTML = groups.map(([t, label]) => {
+      const g = D.filter(d => d.t === t && d.cond === 'New').sort((a, b) => ptb(a) - ptb(b)), b = g[0];
+      const pts = g.slice().sort((a, b) => a.c - b.c), mx = Math.max(...pts.map(ptb)), mn = Math.min(...pts.map(ptb));
+      const line = pts.map((d, i) => `${(i / (pts.length - 1 || 1) * 100).toFixed(1)},${(26 - (ptb(d) - mn) / ((mx - mn) || 1) * 22).toFixed(1)}`).join(' ');
+      return `<button class="tile" data-t="${t}"><small>Best new ${label} · per TB</small><b>${fmt(ptb(b), 2)}<span>/TB</span></b><p>${esc(b.n)} · ${capTxt(b.c)}</p><svg class="sp" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="${line}" fill="none" stroke="var(--acc)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg></button>`;
+    }).join('');
+  }
+  document.getElementById('best').addEventListener('click', e => {
+    const b = e.target.closest('.tile'); if (!b) return;
+    types.clear(); types.add(b.dataset.t); conds.clear(); conds.add('New');
+    document.querySelectorAll('#type .chip').forEach(c => c.classList.toggle('on', types.has(c.dataset.v)));
+    document.querySelectorAll('#cond .chip').forEach(c => c.classList.toggle('on', conds.has(c.dataset.v)));
+    shown = 30; render(); document.querySelector('.bar').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* table */
+  function renderTable(r) {
+    const best = r.length ? Math.min(...r.map(ptb)) : 0, worst = r.length ? Math.max(...r.map(ptb)) : 1;
+    const h = (k, t) => `<button data-s="${k}" class="${sort === k ? 'on' : ''}">${t}${sort === k ? (dir > 0 ? ' ↑' : ' ↓') : ''}</button>`;
+    const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+    document.getElementById('tbl').innerHTML = `<div class="r h"><span>#</span>${h('ptb', 'Price / TB')}${h('price', 'Price')}${h('cap', 'Size')}${h('name', 'Drive')}<span></span></div>`
+      + (r.length ? r.slice(0, shown).map((d, i) => {
+        const w = 8 + (1 - (ptb(d) - best) / ((worst - best) || 1)) * 92;
+        const tags = [d.t, d.form, d.intf, d.tech].filter(Boolean).map(x => `<span class="${x === 'SMR' ? 'smr' : ''}">${esc(x)}</span>`).join('') + (d.cond !== 'New' ? `<span class="used">${d.cond}</span>` : '');
+        return `<a class="r${i < 3 && sort === 'ptb' && dir > 0 ? ' top' : ''}" href="${link(d)}" target="_blank" rel="noopener nofollow">
+          <span class="rk">${i + 1}</span>
+          <span class="ptb"><b>${fmt(ptb(d), 2)}<small> /TB</small></b><i style="width:${w}%;animation-delay:${Math.min(i, 15) * 25}ms"></i></span>
+          <span class="pr">${fmt(price(d), 0)}</span><span class="cap">${capTxt(d.c)}</span>
+          <span class="nm"><div>${esc(d.n)}</div><div class="tags">${tags}</div></span>
+          <span class="go">${arrow}</span></a>`;
+      }).join('') : '<div class="empty">No drives match these filters.</div>');
+    document.getElementById('more').style.display = shown < r.length ? '' : 'none';
+    document.getElementById('count').textContent = `${r.length} drives · ${STORES[store][3]}`;
+  }
+  document.getElementById('tbl').addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return; const s = b.dataset.s;
+    if (sort === s) dir = -dir; else { sort = s; dir = s === 'cap' ? -1 : 1; } render();
+  });
+
+  /* scatter */
+  const sc = document.getElementById('sc'), sx = sc.getContext('2d'), tip = document.getElementById('tip');
+  let pts = [], hov = null, cur = [];
+  function drawScatter() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = sc.clientWidth, h = sc.clientHeight;
+    sc.width = w * dpr; sc.height = h * dpr; sx.setTransform(dpr, 0, 0, dpr, 0, 0); sx.clearRect(0, 0, w, h);
+    const css = getComputedStyle(root), ink = css.getPropertyValue('--ink').trim(), mut = css.getPropertyValue('--line').trim(), acc = css.getPropertyValue('--acc').trim(), hot = css.getPropertyValue('--hot').trim();
+    document.getElementById('scn').textContent = cur.length + ' drives';
+    if (!cur.length) { pts = []; return; }
+    const cs = cur.map(d => d.c), ps = cur.map(ptb);
+    const lx0 = Math.log(Math.min(...cs)), lx1 = Math.log(Math.max(...cs)), y0 = 0, y1 = Math.max(...ps) * 1.08;
+    const X = c => 30 + (lx1 > lx0 ? (Math.log(c) - lx0) / (lx1 - lx0) : .5) * (w - 44), Y = v => h - 22 - (v - y0) / (y1 - y0) * (h - 34);
+    sx.strokeStyle = mut; sx.fillStyle = css.getPropertyValue('--mut').trim(); sx.font = '10px IBM Plex Mono'; sx.lineWidth = 1;
+    for (let k = 0; k <= 3; k++) { const v = y1 * k / 3, y = Y(v); sx.beginPath(); sx.moveTo(30, y); sx.lineTo(w - 8, y); sx.stroke(); sx.fillText(Math.round(v), 0, y + 3); }
+    sx.fillText(capTxt(Math.min(...cs)), 30, h - 6); const lb = capTxt(Math.max(...cs)); sx.fillText(lb, w - 8 - sx.measureText(lb).width, h - 6);
+    const best = Math.min(...ps);
+    pts = cur.map(d => ({ d, x: X(d.c), y: Y(ptb(d)) }));
+    for (const p of pts) { sx.fillStyle = ptb(p.d) === best ? acc : p.d.cond !== 'New' ? hot : ink; sx.globalAlpha = .85; sx.beginPath(); sx.arc(p.x, p.y, p === hov ? 6 : 3.6, 0, 7); sx.fill(); }
+    sx.globalAlpha = 1;
+  }
+  sc.addEventListener('mousemove', e => {
+    const r = sc.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    let b = null, bd = 200; for (const p of pts) { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; b = p; } }
+    if (b !== hov) { hov = b; drawScatter(); }
+    tip.innerHTML = b ? `<b>${esc(b.d.n)}</b> · ${capTxt(b.d.c)}<br>${fmt(ptb(b.d), 2)}/TB · ${fmt(price(b.d), 0)}${b.d.cond !== 'New' ? ' · ' + b.d.cond : ''}` : 'Hover a dot to see the drive. Larger drives usually cost less per TB.';
+  });
+  sc.addEventListener('click', () => hov && window.open(link(hov.d), '_blank', 'noopener'));
+  addEventListener('resize', drawScatter);
+
+  /* storage calculator */
+  const need = document.getElementById('need'), red = document.getElementById('red');
+  function calc() {
+    const tb = +need.value, rd = +red.value, extra = [0, 1, 2][rd];
+    document.getElementById('needv').textContent = tb + ' TB';
+    document.getElementById('redv').textContent = ['none', '1 parity / mirror', '2 parity'][rd];
+    let bestPlan = null;
+    for (const d of cur) {
+      if (d.c < .25) continue;
+      const n = Math.ceil(tb / d.c) + extra, cost = n * price(d);
+      if (n <= 24 && (!bestPlan || cost < bestPlan.cost)) bestPlan = { d, n, cost };
+    }
+    document.getElementById('tot').textContent = bestPlan ? fmt(bestPlan.cost, 0) : '—';
+    document.getElementById('how').textContent = bestPlan ? `${bestPlan.n} × ${bestPlan.d.n} ${capTxt(bestPlan.d.c)}` : 'Widen the filters to find a plan.';
+  }
+  need.oninput = calc; red.oninput = calc;
+
+  function render() { cur = list(); renderBest(); renderTable(cur); hov = null; drawScatter(); calc(); }
+  document.getElementById('upd').textContent = 'Example data';
+  render();
+})();
+</script>
+</body>
+</html>
