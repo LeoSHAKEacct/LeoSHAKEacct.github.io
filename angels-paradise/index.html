@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Angel's paradise</title>
+<meta name="claude:search" content="Online fashion shop page for Angel's paradise, a women's label for party dresses, lingerie and hair accessories. A winged angel avatar turns her head and eyes to follow the pointer, and a pair of small white wings replaces the mouse cursor. Visitors pick a colour and size for each piece and keep favourites in a bag. Full-width pink, pearl and oxblood fields with cut-out models and large script lettering. Boutique storefront, lookbook, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/angel-cursor.webp">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* One palette in both themes: pink, pearl, oxblood. The metal ring on both dresses is the motif (halo, swatches). */
+:root{color-scheme:light;--pink:#ff9fc4;--pearl:#f3eef2;--ox:#4a0519;--ink:#3a0313;--script:"Monsieur La Doulaise","Snell Roundhand",cursive;
+--ring:conic-gradient(from 20deg,#fff,#b9b2bd 12%,#fff 24%,#8d8592 38%,#f7f4f8 52%,#a9a1ae 66%,#fff 78%,#c4bdc8 90%,#fff)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--pink)}
+body{margin:0;background:var(--pink);color:var(--ink);font:400 17px/1.55 Jost,"Century Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,p{margin:0}h1,h2{font-family:var(--script);font-weight:400;line-height:1}
+h1 b,strong b{font-weight:400;letter-spacing:-.1em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.ring{border-radius:50%;background:var(--ring);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - var(--t,3px) - .5px),#000 calc(100% - var(--t,3px)),#000 calc(100% - .5px),#0000);mask:radial-gradient(closest-side,#0000 calc(100% - var(--t,3px) - .5px),#000 calc(100% - var(--t,3px)),#000 calc(100% - .5px),#0000)}
+.pill{min-height:50px;padding:0 28px;border-radius:99px;background:currentColor;display:inline-flex;align-items:center;text-decoration:none}
+.pill span{color:var(--field,var(--pink));font-weight:500}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px max(3vw,16px);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{position:relative;width:68px;height:68px;border-radius:50%;background:#ffd3e2;display:block}
+.logo canvas,.logo img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top}
+.logo .ring{position:absolute;inset:-4px;--t:4px}
+.bagbtn{min-height:46px;padding:0 20px;border-radius:99px;background:#fff;color:var(--ink);font-weight:500}
+</style>
+<header>
+  <a class="logo" href="#top" aria-label="Angel's paradise, back to top"><canvas data-view="205,-10,570,570" aria-hidden="true"></canvas><i class="ring"></i></a>
+  <button class="bagbtn" id="bagbtn" aria-expanded="false" aria-controls="bag">Bag <span id="count">0</span></button>
+</header>
+
+<style>
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;background:radial-gradient(circle at 70% 38%,#ffd9e7,#ff9fc4 62%)}
+.hero h1{position:absolute;inset:0;color:var(--ox)}
+.hero h1 span{position:absolute;font-size:min(15.5vw,34vh);white-space:nowrap}
+.hero h1{z-index:auto}.hero h1 span:first-child{left:max(4vw,16px);top:19%;z-index:2}.hero h1 span:last-child{left:13vw;top:46%;z-index:2;color:#fff;text-shadow:0 0 26px #4a051980}
+i.halo{position:absolute;left:70%;top:5%;height:72%;aspect-ratio:1;translate:-50% 0;--t:clamp(8px,1.4vh,14px)}
+.angel{position:absolute;left:70%;top:9%;height:148%;aspect-ratio:1240/1960;translate:-45.5% 0}
+.angel canvas,.angel img{width:100%;height:100%;display:block}
+.hero .foot{position:absolute;z-index:3;left:max(4vw,16px);bottom:34px;max-width:15em;display:grid;gap:18px;justify-items:start;color:var(--ox);font-size:19px;line-height:1.35}
+@media(max-width:760px),(max-aspect-ratio:11/10){.hero h1 span{font-size:27vw}.hero h1 span:first-child{left:5vw;top:80px}.hero h1 span:last-child{left:auto;right:5vw;top:auto;bottom:100px}
+i.halo{left:50%;top:calc(50px + 25vw);height:auto;width:min(96vw,70vh)}.angel{left:50%;top:calc(62px + 27vw);height:auto;width:min(112vw,62vh)}
+.hero .foot{left:16px;right:16px;max-width:none;bottom:24px;z-index:3}.hero .foot p{display:none}}
+</style>
+<main id="top">
+<section class="hero" aria-label="Welcome">
+  <i class="ring halo"></i>
+  <h1 aria-label="Angel's paradise"><span aria-hidden="true">Angel<b>’</b>s</span><span aria-hidden="true">paradise</span></h1>
+  <div class="angel" id="angel"><canvas data-view="-60,-30,1240,1960" role="img" aria-label="Our angel, with white wings, watching your pointer"></canvas></div>
+  <div class="foot"><p>Party dresses, lace and curls without heat.</p><a class="pill" href="#halo"><span>See the collection</span></a></div>
+</section>
+
+<style>
+.dress{--field:var(--pearl);position:relative;background:var(--field);color:var(--fg,var(--ink));transition:background .6s,color .4s;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);min-height:min(100vh,980px);overflow:hidden}
+.dress:nth-of-type(odd){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.info{z-index:2;align-self:center;padding:150px 0 40px max(5vw,16px);display:grid;gap:22px;justify-items:start}
+.dress:nth-of-type(odd) .info{order:2;padding:110px max(5vw,16px) 70px 0}
+.dress h2{font-size:clamp(110px,15vw,230px);line-height:.9;margin:0 0 .16em -.02em;white-space:nowrap}
+.info p{max-width:25em}
+.stage{position:relative;height:min(100vh,980px);min-height:600px;align-self:end}
+.stage .ring{position:absolute;width:min(92%,78vh);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;--t:6px}
+.stage button{position:absolute;inset:60px 0 0;display:block}
+.stage img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;animation:land .6s cubic-bezier(.2,.8,.2,1)}
+.stage img.small{object-position:50% 50%;padding:9% 0 12%}
+.framed .stage>.ring{display:none}.framed .stage .view{inset:0;margin:auto;height:80%;aspect-ratio:688/918;max-width:86%;padding:7px;border-radius:999px;background:var(--ring)}.framed .stage img{object-fit:cover;border-radius:999px}
+.stage img.edge{object-position:100% 100%}
+@keyframes land{from{transform:translateY(5%);opacity:0}}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-left:-6px}
+.sw{width:48px;height:48px;display:grid;place-items:center;position:relative}
+.sw b{width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #ffffff80}
+.sw .ring{position:absolute;inset:2px;--t:4px;opacity:0;scale:.7;transition:.25s}.sw[aria-pressed=true] .ring{opacity:1;scale:1}.sw[aria-pressed=true]::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid currentColor;opacity:.45}
+.sz{min-width:48px;height:48px;border-radius:50%;border:1px solid #0000;font-weight:500;font-size:18px}.sz[aria-pressed=true]{background:currentColor}.sz[aria-pressed=true] span{color:var(--field)}.sz:hover{border-color:currentColor}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+@media(max-width:760px){.dress,.dress:nth-of-type(odd){grid-template-columns:minmax(0,1fr);min-height:0}
+.dress .info,.dress:nth-of-type(odd) .info{order:2;padding:34px 16px 64px;gap:22px}.stage{height:118vw;min-height:0;max-height:78vh;z-index:1}.stage button{inset:30px 0 0}.framed .stage .view{height:88%}.stage{border-bottom:1px solid currentColor}.dress h2{font-size:32vw}}
+</style>
+<div id="shop" style="display:contents"></div>
+</main>
+
+<style>
+footer{background:var(--pink);color:var(--ox);padding:70px max(5vw,16px) 40px;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:end;overflow:hidden}
+footer strong{font:400 clamp(64px,11vw,160px)/.9 var(--script);white-space:nowrap}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 26px}footer nav a{min-height:44px;display:grid;place-items:center}
+#bag{position:fixed;z-index:30;inset:0 0 0 auto;width:min(420px,100%);background:#fff;color:var(--ink);padding:24px;transform:translateX(102%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;display:flex;flex-direction:column;gap:18px;overflow:auto}
+#bag.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#bag h2{font-size:72px}#bag .top{display:flex;justify-content:space-between;align-items:center}
+#bag .x{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#bag ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#bag li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center}
+#bag li img{width:76px;height:96px;object-fit:cover;object-position:50% 0;background:var(--pink);border-radius:38px 38px 0 0}
+#cur{display:none;position:fixed;left:0;top:0;z-index:99;pointer-events:none;will-change:transform}
+.fly #cur{display:block}.fly,.fly *{cursor:none!important}
+#cur span{position:absolute;left:0;top:0;transition:scale .25s;filter:drop-shadow(0 0 1px #3a0313b0) drop-shadow(0 3px 4px #3a031350)}
+#cur img{position:absolute;height:54px;left:0;top:-13px;transform-origin:0 13px}
+#cur.hot span{scale:.72}#cur.out{opacity:0}
+</style>
+<footer><strong aria-label="Angel's paradise">Angel<b>’</b>s paradise</strong><nav aria-label="Collection"><a href="#halo">Halo</a><a href="#seraph">Seraph</a><a href="#aura">Aura</a><a href="#nimbus">Nimbus</a><a href="#top">Back to top</a></nav></footer>
+
+<aside id="bag" aria-label="Your bag" tabindex="-1">
+  <div class="top"><h2>Bag</h2><button class="x" id="bagx">Close</button></div>
+  <ul id="items"></ul><p id="note" role="status"></p>
+</aside>
+<div id="cur" class="out" aria-hidden="true"><span><img src="img/wing.webp" alt=""><img src="img/wing.webp" alt=""></span></div>
+
+<script src="angel.js"></script>
+<script>{
+/* ---------- YOUR PRODUCTS: copy a block to add a dress. price:"€45" replaces the "coming soon" line. ---------- */
+const PRODUCTS=[
+ {id:'halo',name:'Halo',price:'',text:'A halter mini with one ring at the collarbone and an open keyhole below it. Ruched from waist to hem so it holds close.',sizes:['S','M','L'],
+  colours:[{name:'Black',c:'#111',field:'#f3eef2',img:['halo-black','halo-black-close']},
+           {name:'Burgundy',c:'#5d0f2c',field:'#ffc2d8',img:['halo-burgundy','halo-burgundy-close'],edge:1}]},
+ {id:'seraph',name:'Seraph',price:'',text:'A bare-backed halter mini, slit high on the thigh and caught at the hip with a metal ring.',sizes:['S','M','L','XL'],
+  colours:[{name:'Red',c:'#b3111b',field:'#4a0519',fg:'#ffd3e2',img:['seraph-red']},
+           {name:'Black',c:'#111',field:'#ff7fae',img:['seraph-black']},
+           {name:'Hot pink',c:'#ff2f77',field:'#ffd3e2',img:['seraph-pink']},
+           {name:'Sage',c:'#8b9a79',field:'#f3e4ec',img:['seraph-sage']},
+           {name:'Black shimmer',c:'linear-gradient(135deg,#2b2725,#8a7f76 50%,#2b2725)',field:'#cfc6d2',img:['seraph-shimmer']}]},
+ {id:'aura',name:'Aura',price:'',text:'A lace bodysuit laced up the front with little bows, with a ruffled peplum and clip suspenders.',sizes:['S','M','L','XL'],frame:1,
+  colours:[{name:'Black',c:'#161214',field:'#ffb3d0',img:['aura-black']},
+           {name:'Blue',c:'#1c2fc4',field:'#f3eef2',img:['aura-blue']},
+           {name:'White',c:'#fff',field:'#4a0519',fg:'#ffd3e2',img:['aura-white']}]},
+ {id:'nimbus',name:'Nimbus',price:'',text:'Three soft rods for curls without heat. Wrap your hair around them, clip the ends together and leave them in.',sizes:[],
+  colours:[{name:'Black, set of three',c:'#161616',field:'#f3eef2',img:['nimbus-black'],small:1}]}
+];
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const st=Object.fromEntries(PRODUCTS.map(p=>[p.id,{c:0,v:0,s:''}]));
+$('#shop').outerHTML=PRODUCTS.map(p=>`<section class="dress${p.frame?' framed':''}" id="${p.id}" data-p="${p.id}" aria-label="${p.name}">
+ <div class="info"><h2>${p.name}</h2><p>${p.text}</p>
+ <fieldset><legend>Colour: <span class="cn"></span></legend><div class="opts">${p.colours.map((c,i)=>`<button class="sw" data-c="${i}" aria-label="${c.name}" style="--c:${c.c}"><b></b><i class="ring"></i></button>`).join('')}</div></fieldset>
+ ${p.sizes.length?`<fieldset><legend>Size</legend><div class="opts">${p.sizes.map(s=>`<button class="sz" data-s="${s}" aria-pressed="false"><span>${s}</span></button>`).join('')}</div></fieldset>`:''}
+ <div class="buy"><button class="pill add"><span>Choose a size</span></button><span>${p.price||'Price coming soon'}</span></div></div>
+ <div class="stage"><i class="ring"></i><button class="view"></button></div></section>`).join('');
+const P=id=>PRODUCTS.find(p=>p.id===id);
+function paint(id,pic=true){const p=P(id),s=st[id],c=p.colours[s.c],el=$('#'+id);
+ el.style.setProperty('--field',c.field);el.style.setProperty('--fg',c.fg||'var(--ink)');
+ el.querySelector('.cn').textContent=c.name;
+ el.querySelectorAll('.sw').forEach((b,i)=>b.setAttribute('aria-pressed',i===s.c));
+ el.querySelectorAll('.sz').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s.s));
+ el.querySelector('.add span').textContent=s.s||!p.sizes.length?'Add to bag':'Choose a size';
+ if(pic){const v=el.querySelector('.view'),many=c.img.length>1;v.disabled=!many;v.setAttribute('aria-label',many?(s.v?'Show full look':'Show close-up'):`${p.name} in ${c.name}`);
+  v.innerHTML=`<img class="${c.edge&&!s.v?'edge':c.small?'small':''}" src="img/${c.img[s.v]}.webp" alt="${p.name} in ${c.name.toLowerCase()}${s.v?', close-up':''}">`}}
+PRODUCTS.forEach(p=>paint(p.id));
+/* bag */
+let bag=[];try{bag=JSON.parse(localStorage.getItem('ap-bag')||'[]').filter(b=>P(b.id)?.colours[b.c])}catch{}
+function drawBag(){$('#count').textContent=bag.length;
+ $('#items').innerHTML=bag.map((b,i)=>{const p=P(b.id),c=p.colours[b.c];return`<li><img src="img/${c.img[0]}.webp" alt=""><div><b>${p.name}</b><br>${c.name}${b.s?', size '+b.s:''}</div><button class="x" data-rm="${i}" aria-label="Remove ${p.name} ${c.name}">Remove</button></li>`}).join('');
+ $('#note').textContent=bag.length?'Checkout opens soon. Your picks stay saved on this device.':'Nothing here yet. Pick something you like to add it.';
+ try{localStorage.setItem('ap-bag',JSON.stringify(bag))}catch{}}
+drawBag();
+function openBag(o){$('#bag').classList.toggle('open',o);$('#bagbtn').setAttribute('aria-expanded',o);(o?$('#bagx'):$('#bagbtn')).focus({preventScroll:true})}
+$('#bagbtn').onclick=()=>openBag(true);$('#bagx').onclick=()=>openBag(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bag').classList.contains('open'))openBag(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rm){bag.splice(+b.dataset.rm,1);drawBag();$('#bagx').focus();return}
+ const id=b.closest('[data-p]')?.dataset.p;if(!id)return;const s=st[id],p=P(id);
+ if(b.dataset.c){s.c=+b.dataset.c;s.v=0;paint(id)}
+ else if(b.dataset.s){s.s=b.dataset.s;paint(id,false)}
+ else if(b.matches('.view')){s.v=(s.v+1)%p.colours[s.c].img.length;paint(id)}
+ else if(b.matches('.add')){if(!s.s&&p.sizes.length){b.closest('.info').querySelector('.sz').focus();return}bag.push({id,c:s.c,s:s.s});drawBag();openBag(true)}});
+
+/* ---------- the angel: where she looks ---------- */
+const m={x:innerWidth*.5,y:innerHeight*.45,t:-1e9,seen:false};
+const cur=$('#cur'),wings=cur.querySelectorAll('img');
+const move=e=>{m.x=e.clientX;m.y=e.clientY;m.t=performance.now();m.seen=true;
+ if(e.pointerType==='mouse'){document.documentElement.classList.add('fly');cur.classList.remove('out');
+  cur.classList.toggle('hot',!!e.target.closest?.('a,button:not(:disabled)'));cur.style.transform=`translate(${m.x}px,${m.y}px)`}
+ else document.documentElement.classList.remove('fly')};
+addEventListener('pointermove',move,{passive:true});addEventListener('pointerdown',move,{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>cur.classList.add('out'));
+const FS=`precision highp float;varying vec2 v;uniform sampler2D t;uniform vec4 view;uniform vec2 g;uniform float flap,blink,px;
+vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
+vec4 eye(vec4 col,vec2 p,vec2 c,float side){vec2 q=rot(p-c,-.2);float x=q.x/16.5,k=1.-x*x;if(k<-.5||abs(q.y)>16.)return col;
+ float up=-7.2*max(k,0.)*(1.-blink)+5.*max(k,0.)*blink,lo=4.8*max(k,0.),a=max(px,.9);
+ float open=smoothstep(-a,a,q.y-up)*smoothstep(-a,a,lo-q.y)*smoothstep(0.,.12,k);
+ vec3 s=mix(vec3(.50,.40,.39),vec3(.84,.78,.76),smoothstep(0.,9.,q.y-up))*(.72+.28*k);
+ vec2 i=q-vec2(g.x*6.2,g.y*2.8-1.);float r=length(i);
+ vec3 ir=mix(vec3(.50,.42,.22),vec3(.20,.14,.07),smoothstep(3.,7.2,r));ir*=.8+.45*smoothstep(-5.,6.,i.y);
+ ir=mix(ir,vec3(.03,.015,.015),1.-smoothstep(2.6-a*.5,2.6+a*.5,r));
+ s=mix(s,ir,1.-smoothstep(7.2-a,7.2+a*.6,r));s+=.85*(1.-smoothstep(.9,1.5+a*.5,length(i-vec2(-2.2,-2.6))));
+ s*=mix(.45,1.,smoothstep(0.,4.5,q.y-up));
+ vec3 o=mix(col.rgb,s*col.a,open);
+ float w=mix(1.5,3.,smoothstep(-.6,1.,x*side)),lash=(1.-smoothstep(w*.5,w*.5+a,abs(q.y-up+.4)))*smoothstep(-.1,.12,k);
+ return vec4(mix(o,vec3(.07,.03,.035)*col.a,lash*.92),col.a);}
+void main(){vec2 p=view.xy+v*view.zw;
+ float side=sign(p.x-478.),d=abs(p.x-478.),wg=smoothstep(130.,540.,d)*(1.-smoothstep(1000.,1300.,p.y));
+ p.x-=side*wg*flap*30.;p.y+=wg*flap*16.;
+ p.x-=g.x*7.*(1.-smoothstep(200.,1200.,p.y));
+ float hw=(1.-smoothstep(215.,430.,p.y))*(1.-smoothstep(120.,215.,abs(p.x-487.)));
+ vec2 n=vec2(495.,320.);p=n+rot(p-n,-g.x*.085*hw);p-=hw*vec2(g.x*9.,g.y*7.);
+ vec2 q=(p-vec2(489.,178.))/vec2(96.,118.);float f=max(0.,1.-dot(q,q));f=f*f*(3.-2.*f);p-=f*vec2(g.x*21.,g.y*15.);
+ vec2 uv=p/vec2(1120.,1900.);vec4 c=(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.)?vec4(0.):texture2D(t,uv);
+ c=eye(c,p,vec2(456.5,153.),-1.);c=eye(c,p,vec2(529.,171.),1.);gl_FragColor=c;}`;
+const VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+const eyes=[],pic=new Image();
+function still(cv){const i=new Image();i.src=window.ANGEL;i.alt=cv.getAttribute('aria-label')||'';cv.replaceWith(i)}
+function make(cv){const gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});if(!gl)return still(cv);
+ const pr=gl.createProgram();for(const[T,S]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const s=gl.createShader(T);gl.shaderSource(s,S);gl.compileShader(s);gl.attachShader(pr,s)}
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return still(cv);gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pic);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);
+ const view=cv.dataset.view.split(',').map(Number),u=n=>gl.getUniformLocation(pr,n);
+ const o={cv,gl,view,u:{g:u('g'),flap:u('flap'),blink:u('blink'),px:u('px')},x:0,y:0,on:true};
+ gl.uniform4fv(u('view'),view);
+ cv.addEventListener('webglcontextlost',()=>{eyes.splice(eyes.indexOf(o),1);still(cv)});
+ new IntersectionObserver(e=>o.on=e.at(-1).isIntersecting).observe(cv);eyes.push(o)}
+wings.forEach((w,i)=>w.style.transform=`scaleX(${i?-1.1:1.1}) translateX(1px) rotate(14deg)`);
+let last=0,blinkAt=2500,lean=0,px=m.x,cf=0,flapSpeed=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(now>blinkAt+170)blinkAt=now+2200+Math.random()*3800;
+ const b=calm?0:Math.max(0,1-Math.abs(now-blinkAt-85)/85),flap=calm?0:Math.sin(now/1500)*.5;
+ const idle=!calm&&(!m.seen||now-m.t>6000&&!document.documentElement.classList.contains('fly'));
+ for(const o of eyes){if(!o.on)continue;const r=o.cv.getBoundingClientRect(),s=r.width/o.view[2];
+  let gx,gy;if(idle){gx=Math.sin(now/1900)*.75;gy=Math.sin(now/2700)*.35}
+  else{const fx=r.left+(490-o.view[0])*s,fy=r.top+(165-o.view[1])*s;gx=Math.tanh((m.x-fx)/(innerWidth*.22));gy=Math.tanh((m.y-fy)/(innerHeight*.35))}
+  const k=1-Math.exp(-dt*9);o.x+=(gx-o.x)*k;o.y+=(gy-o.y)*k;
+  const D=Math.min(devicePixelRatio||1,2),W=Math.round(r.width*D),H=Math.round(r.height*D),gl=o.gl;
+  if(o.cv.width!==W||o.cv.height!==H){o.cv.width=W;o.cv.height=H;gl.viewport(0,0,W,H)}
+  gl.uniform2f(o.u.g,o.x,o.y);gl.uniform1f(o.u.flap,flap);gl.uniform1f(o.u.blink,b);gl.uniform1f(o.u.px,o.view[2]/W);gl.drawArrays(gl.TRIANGLES,0,3)}
+ if(!calm&&dt){const vx=(m.x-px)/dt;px=m.x;lean+=(Math.max(-38,Math.min(38,vx*.035))-lean)*(1-Math.exp(-dt*8));
+  flapSpeed+=(Math.min(1,Math.abs(vx)/900)-flapSpeed)*.1;cf+=dt*(3+flapSpeed*16);const f=(1.18-(.07+flapSpeed*.22)*(1+Math.sin(cf))).toFixed(3);wings.forEach((w,i)=>w.style.transform=`rotate(${(lean*.7).toFixed(1)}deg) scaleX(${i?-f:f}) translateX(1px) rotate(14deg)`)}
+ requestAnimationFrame(frame)}
+pic.onload=()=>{document.querySelectorAll('canvas[data-view]').forEach(make);requestAnimationFrame(frame)};pic.src=window.ANGEL;
+}</script>
+</body></html>
