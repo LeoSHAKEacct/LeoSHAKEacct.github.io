@@ -91,6 +91,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 26px}footer nav a{min-height:44px
 #bag{position:fixed;z-index:30;inset:0 0 0 auto;width:min(420px,100%);background:#fff;color:var(--ink);padding:24px;transform:translateX(102%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;display:flex;flex-direction:column;gap:18px;overflow:auto}
 #bag.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 #bag h2{font-size:72px}#bag .top{display:flex;justify-content:space-between;align-items:center}
+#pay[hidden]{display:none}#pay{align-self:start;color:var(--ox);--field:#fff}#pay:disabled{opacity:.5;cursor:default}#total{font-weight:500;font-size:19px}
 #bag .x{min-height:44px;text-decoration:underline;text-underline-offset:4px}
 #bag ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 #bag li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center}
@@ -105,12 +106,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 26px}footer nav a{min-height:44px
 
 <aside id="bag" aria-label="Your bag" tabindex="-1">
   <div class="top"><h2>Bag</h2><button class="x" id="bagx">Close</button></div>
-  <ul id="items"></ul><p id="note" role="status"></p>
+  <ul id="items"></ul><p id="total"></p><p id="note" role="status"></p><button class="pill" id="pay" hidden><span>Checkout</span></button>
 </aside>
 <div id="cur" class="out" aria-hidden="true"><span><img src="img/wing.webp" alt=""><img src="img/wing.webp" alt=""></span></div>
 
 <script src="angel.js"></script>
 <script>{
+/* Address of the checkout server (angels-paradise/checkout/worker.js) once it runs on Cloudflare. Empty = checkout closed. */
+const SHOP_API='';
 /* ---------- YOUR PRODUCTS: copy a block to add a dress. price:"€45" replaces the "coming soon" line. ---------- */
 const PRODUCTS=[
  {id:'halo',name:'Halo',price:'',text:'A halter mini with one ring at the collarbone and an open keyhole below it. Ruched from waist to hem so it holds close.',sizes:['S','M','L'],
@@ -135,7 +138,7 @@ $('#shop').outerHTML=PRODUCTS.map(p=>`<section class="dress${p.frame?' framed':'
  <div class="info"><h2>${p.name}</h2><p>${p.text}</p>
  <fieldset><legend>Colour: <span class="cn"></span></legend><div class="opts">${p.colours.map((c,i)=>`<button class="sw" data-c="${i}" aria-label="${c.name}" style="--c:${c.c}"><b></b><i class="ring"></i></button>`).join('')}</div></fieldset>
  ${p.sizes.length?`<fieldset><legend>Size</legend><div class="opts">${p.sizes.map(s=>`<button class="sz" data-s="${s}" aria-pressed="false"><span>${s}</span></button>`).join('')}</div></fieldset>`:''}
- <div class="buy"><button class="pill add"><span>Choose a size</span></button><span>${p.price||'Price coming soon'}</span></div></div>
+ <div class="buy"><button class="pill add"><span>Choose a size</span></button><span class="price">Price coming soon</span></div></div>
  <div class="stage"><i class="ring"></i><button class="view"></button></div></section>`).join('');
 const P=id=>PRODUCTS.find(p=>p.id===id);
 function paint(id,pic=true){const p=P(id),s=st[id],c=p.colours[s.c],el=$('#'+id);
@@ -149,12 +152,28 @@ function paint(id,pic=true){const p=P(id),s=st[id],c=p.colours[s.c],el=$('#'+id)
 PRODUCTS.forEach(p=>paint(p.id));
 /* bag */
 let bag=[];try{bag=JSON.parse(localStorage.getItem('ap-bag')||'[]').filter(b=>P(b.id)?.colours[b.c])}catch{}
+let shop=null;const money=c=>shop?new Intl.NumberFormat('en-US',{style:'currency',currency:shop.currency}).format(c/100):'';
+const priceOf=id=>shop?.products?.[id]?.price;
 function drawBag(){$('#count').textContent=bag.length;
- $('#items').innerHTML=bag.map((b,i)=>{const p=P(b.id),c=p.colours[b.c];return`<li><img src="img/${c.img[0]}.webp" alt=""><div><b>${p.name}</b><br>${c.name}${b.s?', size '+b.s:''}</div><button class="x" data-rm="${i}" aria-label="Remove ${p.name} ${c.name}">Remove</button></li>`}).join('');
- $('#note').textContent=bag.length?'Checkout opens soon. Your picks stay saved on this device.':'Nothing here yet. Pick something you like to add it.';
+ $('#items').innerHTML=bag.map((b,i)=>{const p=P(b.id),c=p.colours[b.c];return`<li><img src="img/${c.img[0]}.webp" alt=""><div><b>${p.name}</b><br>${c.name}${b.s?', size '+b.s:''}${priceOf(b.id)?'<br>'+money(priceOf(b.id)):''}</div><button class="x" data-rm="${i}" aria-label="Remove ${p.name} ${c.name}">Remove</button></li>`}).join('');
+ const open=shop&&bag.length&&bag.every(b=>Number.isInteger(priceOf(b.id)));
+ const sum=open?bag.reduce((t,b)=>t+priceOf(b.id),0):0;
+ $('#total').textContent=open?`Total ${money(sum+shop.shipping)}${shop.shipping?' with shipping':', free shipping'}`:'';
+ $('#pay').hidden=!open;$('#pay').disabled=false;
+ if(!$('#note').dataset.keep)$('#note').textContent=!bag.length?'Nothing here yet. Pick something you like to add it.':open?'Secure payment by Stripe. We ship within the US.':'Checkout opens soon. Your picks stay saved on this device.';
  try{localStorage.setItem('ap-bag',JSON.stringify(bag))}catch{}}
 drawBag();
 function openBag(o){$('#bag').classList.toggle('open',o);$('#bagbtn').setAttribute('aria-expanded',o);(o?$('#bagx'):$('#bagbtn')).focus({preventScroll:true})}
+$('#pay').onclick=async()=>{const btn=$('#pay');btn.disabled=true;$('#note').textContent='Opening secure checkout…';
+ try{const r=await fetch(SHOP_API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:bag.map(b=>{const p=P(b.id);return{id:b.id,colour:p.colours[b.c].name,size:b.s||''}})})});
+  const d=await r.json();if(!r.ok||!d.url)throw new Error(d.error||'');location.href=d.url}
+ catch(e){btn.disabled=false;$('#note').textContent=(e.message||'Checkout could not open.')+' Please try again.'}};
+function prices(){document.querySelectorAll('[data-p]').forEach(el=>{const c=priceOf(el.dataset.p);el.querySelector('.price').textContent=Number.isInteger(c)?money(c):'Price coming soon'})}
+if(SHOP_API)fetch(SHOP_API+'/catalog').then(r=>r.json()).then(d=>{shop=d;prices();drawBag()}).catch(()=>{});
+{const q=new URLSearchParams(location.search).get('order');
+ if(q){history.replaceState(null,'',location.pathname+location.hash);
+  if(q==='success'){bag=[];drawBag();$('#note').dataset.keep=1;$('#note').textContent='Thank you, your order is placed. Stripe emails your receipt.';setTimeout(()=>openBag(true),300)}
+  else setTimeout(()=>openBag(true),300)}}
 $('#bagbtn').onclick=()=>openBag(true);$('#bagx').onclick=()=>openBag(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bag').classList.contains('open'))openBag(false)});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -163,7 +182,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.dataset.c){s.c=+b.dataset.c;s.v=0;paint(id)}
  else if(b.dataset.s){s.s=b.dataset.s;paint(id,false)}
  else if(b.matches('.view')){s.v=(s.v+1)%p.colours[s.c].img.length;paint(id)}
- else if(b.matches('.add')){if(!s.s&&p.sizes.length){b.closest('.info').querySelector('.sz').focus();return}bag.push({id,c:s.c,s:s.s});drawBag();openBag(true)}});
+ else if(b.matches('.add')){if(!s.s&&p.sizes.length){b.closest('.info').querySelector('.sz').focus();return}bag.push({id,c:s.c,s:s.s});delete $('#note').dataset.keep;drawBag();openBag(true)}});
 
 /* ---------- the angel: where she looks ---------- */
 const m={x:innerWidth*.5,y:innerHeight*.45,t:-1e9,seen:false};
