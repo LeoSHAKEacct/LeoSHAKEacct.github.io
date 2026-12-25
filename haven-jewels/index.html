@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Haven Jewels</title>
+<meta name="claude:search" content="Online jewellery shop page for Haven Jewels, part of Haven Craft. Earrings, pendants and rings in stainless steel and gold-tone alloy. Visitors pick a finish for each piece and buy through TikTok Shop. Warm cream, ink and brass fields with large product photography and quiet serif lettering. Boutique storefront, lookbook, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Earrings, pendants and rings under $15. Ships from the US.">
+<link rel="icon" href="img/star-silver.webp">
+
+<style>
+:root{
+  --ink:#241c16; --cream:#f7f2ea; --brass:#9a7b3f; --line:#e0d5c4;
+  --field:var(--cream); --fg:var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font:400 17px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:ui-serif,Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,20px)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:#f7f2eae8;backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-family:ui-serif,Georgia,serif;font-size:21px;letter-spacing:.06em;text-decoration:none}
+.brand b{font-weight:400;color:var(--brass)}
+nav.top{display:flex;gap:18px;font-size:14px;letter-spacing:.04em}
+nav.top a{text-decoration:none;opacity:.72}
+nav.top a:hover{opacity:1}
+@media(max-width:720px){nav.top{display:none}}
+
+/* hero */
+.hero{padding:clamp(56px,11vw,120px) 0 clamp(40px,7vw,76px);text-align:center}
+.hero h1{font-size:clamp(44px,9vw,86px);line-height:.98}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.hero p{max-width:34ch;margin:20px auto 0;opacity:.72;font-size:clamp(16px,2vw,19px)}
+.hero .meta{margin-top:26px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;opacity:.5}
+
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-bottom:clamp(50px,8vw,96px)}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover}
+@media(max-width:720px){.strip{grid-template-columns:repeat(2,1fr)}}
+
+/* product */
+.piece{background:var(--field);color:var(--fg);border-radius:22px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:clamp(24px,4vw,44px);
+  transition:background .4s,color .4s}
+@media(max-width:860px){.piece{grid-template-columns:1fr}}
+.piece .shot{position:relative;background:#fff;aspect-ratio:1}
+.piece .shot img{width:100%;height:100%;object-fit:cover}
+.piece.contain .shot img{object-fit:contain;padding:7%}
+.piece .info{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.piece h2{font-size:clamp(28px,4vw,40px)}
+.piece .desc{opacity:.78;max-width:42ch}
+.piece .mat{font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;opacity:.52}
+
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;opacity:.52;margin-bottom:9px;padding:0}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:40px;height:40px;border-radius:50%;background:var(--c);position:relative;
+  box-shadow:inset 0 0 0 1px #0002}
+.sw[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:1.5px solid currentColor;opacity:.75}
+
+.buyrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:4px}
+.price{font-family:ui-serif,Georgia,serif;font-size:27px}
+.buy{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 26px;border-radius:99px;
+  background:var(--ink);color:var(--cream);text-decoration:none;font-size:15.5px;letter-spacing:.02em;
+  transition:transform .15s,opacity .15s}
+.buy:hover{transform:translateY(-1px);opacity:.9}
+.piece[style*="--fg"] .buy{background:var(--fg);color:var(--field)}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:clamp(56px,9vw,110px);padding:44px 0 60px}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:flex-start}
+footer .brand{font-size:19px}
+footer nav{display:flex;flex-direction:column;gap:7px;font-size:14.5px}
+footer nav a{text-decoration:none;opacity:.68}
+footer nav a:hover{opacity:1}
+.fine{font-size:13px;opacity:.5;max-width:46ch;line-height:1.6}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="#top">Haven <b>Jewels</b></a>
+  <nav class="top" id="topnav"></nav>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="wrap">
+    <h1>Small things,<br><em>worn every day</em></h1>
+    <p>Earrings, pendants and rings in stainless steel and gold-tone alloy. Nothing over fifteen dollars.</p>
+    <div class="meta">Ships from the US · Part of Haven Craft</div>
+  </div></section>
+
+  <div class="strip">
+    <img src="img/zircon-worn.webp" alt="Rainbow zircon hoop earrings worn" loading="lazy">
+    <img src="img/star-worn.webp" alt="Star cross pendant worn" loading="lazy">
+    <img src="img/hug-pair.webp" alt="Hands hug rings in gold and silver" loading="lazy">
+    <img src="img/boho-gold.webp" alt="Layered boho moon necklace" loading="lazy">
+  </div>
+
+  <div class="wrap"><div id="shop"></div></div>
+</main>
+
+<footer><div class="wrap">
+  <div>
+    <div class="brand">Haven <b>Jewels</b></div>
+    <p class="fine">Every piece is stainless steel or plated alloy. We don't describe anything as solid gold, silver or diamond, because it isn't. Checkout and shipping are handled by TikTok Shop.</p>
+  </div>
+  <nav id="footnav"></nav>
+</div></footer>
+
+<script>{
+/* ---------- PRODUCTS: copy a block to add a piece. tt = TikTok Shop product id. ---------- */
+const SHOP='https://shop.tiktok.com/view/product/';
+const PRODUCTS=[
+ {id:'zircon',name:'Halo Hoops',price:'$13.99',tt:'1733009556661899807',
+  mat:'Zircon · gold-tone alloy',
+  text:'Small round hoops set all the way around with coloured zircon. They catch the light when you turn your head, which is the whole point.',
+  colours:[{name:'Multicolour',c:'linear-gradient(135deg,#ff6b9d,#ffd166 40%,#6bcB77 70%,#4d96ff)',field:'#fdf0f4',img:'zircon-multi'},
+           {name:'On the ear',c:'#c9a66b',field:'#f3ece2',img:'zircon-worn'},
+           {name:'Close up',c:'#8f7a5e',field:'#efe8de',img:'zircon-close'}]},
+
+ {id:'bird',name:'Hummingbird',price:'$13.99',tt:'1733009562132255263',
+  mat:'Gold-tone and silver-tone alloy',
+  text:'A hummingbird on a short drop, so it swings a little when you move. Light enough that you forget it is there.',
+  colours:[{name:'Gold tone',c:'#c9a227',field:'#f6efdf',img:'bird-gold'},
+           {name:'Silver tone',c:'#b9bcc0',field:'#eef0f2',img:'bird-silver'},
+           {name:'Close up',c:'#7d6b4e',field:'#f1eade',img:'bird-close'}]},
+
+ {id:'cross',name:'Long Cross',price:'$13.99',tt:'1733009576683344415',
+  mat:'Silver-tone plated alloy',
+  text:'An elongated cross that drops just past the earlobe. Plain front, no stones, nothing to catch on a collar.',
+  colours:[{name:'Silver tone',c:'#b9bcc0',field:'#edeff1',img:'cross-silver'},
+           {name:'Close up',c:'#8b8f94',field:'#e6e9ec',img:'cross-close'}]},
+
+ {id:'boho',name:'Moon & Map',price:'$13.99',tt:'1733009585168552479',
+  mat:'Gold-tone alloy, three strands',
+  text:'Three strands on one clasp, so the layering stays put instead of tangling all day. A moon on one, a small disc on another.',
+  colours:[{name:'Gold tone',c:'#c9a227',field:'#f6f0e2',img:'boho-gold'},
+           {name:'Detail',c:'#a8893f',field:'#f2ebdc',img:'boho-detail'},
+           {name:'Flat lay',c:'#8a7a52',field:'#eee7d8',img:'boho-close'}]},
+
+ {id:'spin',name:'Spinner Bar',price:'$14.99',tt:'1733009465127965215',
+  mat:'Stainless steel',
+  text:'A slim bar pendant that spins on its chain. Something to turn over while you think.',
+  colours:[{name:'Steel',c:'#b9bcc0',field:'#edeff1',img:'spin-silver'},
+           {name:'Rose tone',c:'#c98f7a',field:'#f7ece8',img:'spin-rose'},
+           {name:'Gold tone',c:'#c9a227',field:'#f6f0e2',img:'spin-gold'}]},
+
+ {id:'heart',name:'Heart Cross',price:'$12.99',tt:'1733009457335669279',
+  mat:'Zircon · two-tone plated alloy',
+  text:'A cross drawn inside a heart, with a line of coloured stones down the centre. Reads as one shape from across a room.',
+  colours:[{name:'Rainbow',c:'linear-gradient(135deg,#ff6b9d,#ffd166 40%,#6bcB77 70%,#4d96ff)',field:'#f6f1ea',img:'heart-rainbow'},
+           {name:'Close up',c:'#9aa0a6',field:'#eceef0',img:'heart-rainbow-close'}]},
+
+ {id:'star',name:'Star Cross',price:'$12.99',tt:'1733009484405445151',
+  mat:'Two-tone plated alloy',
+  text:'A small cross with an eight-point star at the centre in a warmer tone. The one people lean in to look at.',
+  colours:[{name:'On the neck',c:'#c0c4c8',field:'#eff1f3',img:'star-worn'},
+           {name:'Silver and gold',c:'#c9a227',field:'#f5f0e4',img:'star-silver'},
+           {name:'Close up',c:'#8e949a',field:'#e9ecee',img:'star-gold'}]},
+
+ {id:'hug',name:'Hands Hug',price:'$11.99',tt:'1733009484992844319',
+  mat:'Plated alloy, adjustable',
+  text:'Two hands wrapping the finger. The band is open at the back so it adjusts, which saves guessing a size.',
+  colours:[{name:'Gold and silver',c:'linear-gradient(135deg,#c9a227 50%,#b9bcc0 50%)',field:'#f4efe4',img:'hug-pair'},
+           {name:'Silver tone',c:'#b9bcc0',field:'#eef0f2',img:'hug-silver'},
+           {name:'On glitter',c:'#d8c48a',field:'#f7f1e3',img:'hug-glitter'}]},
+];
+
+const $=s=>document.querySelector(s);
+const state=Object.fromEntries(PRODUCTS.map(p=>[p.id,0]));
+
+$('#shop').innerHTML=PRODUCTS.map(p=>`
+<section class="piece" id="${p.id}" aria-label="${p.name}">
+  <div class="shot"><img alt=""></div>
+  <div class="info">
+    <div>
+      <h2>${p.name}</h2>
+      <div class="mat">${p.mat}</div>
+    </div>
+    <p class="desc">${p.text}</p>
+    <fieldset><legend>Finish: <span class="cn"></span></legend>
+      <div class="opts">${p.colours.map((c,i)=>
+        `<button class="sw" data-i="${i}" aria-label="${c.name}" aria-pressed="${i===0}" style="--c:${c.c}"></button>`
+      ).join('')}</div>
+    </fieldset>
+    <div class="buyrow">
+      <span class="price">${p.price}</span>
+      <a class="buy" href="${SHOP}${p.tt}" target="_blank" rel="noopener">Buy on TikTok Shop &rarr;</a>
+    </div>
+  </div>
+</section>`).join('');
+
+function paint(p){
+  const i=state[p.id], c=p.colours[i], el=document.getElementById(p.id);
+  el.style.setProperty('--field',c.field);
+  el.querySelector('.cn').textContent=c.name;
+  el.querySelectorAll('.sw').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  const img=el.querySelector('.shot img');
+  img.src=`img/${c.img}.webp`;
+  img.alt=`${p.name}, ${c.name.toLowerCase()}`;
+}
+PRODUCTS.forEach(paint);
+
+$('#shop').addEventListener('click',e=>{
+  const b=e.target.closest('.sw'); if(!b) return;
+  const p=PRODUCTS.find(x=>x.id===b.closest('.piece').id);
+  state[p.id]=+b.dataset.i; paint(p);
+});
+
+const links=PRODUCTS.map(p=>`<a href="#${p.id}">${p.name}</a>`).join('');
+$('#topnav').innerHTML=links;
+$('#footnav').innerHTML=links+'<a href="../angels-paradise/">Angel&rsquo;s paradise</a>';
+}</script>
+</body></html>
