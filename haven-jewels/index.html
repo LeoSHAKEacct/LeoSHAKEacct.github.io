@@ -120,7 +120,10 @@ footer nav a:hover{opacity:1}
 
 <script>{
 /* ---------- PRODUCTS: copy a block to add a piece. tt = TikTok Shop product id. ---------- */
-const SHOP='https://shop.tiktok.com/view/product/';
+/* www.tiktok.com + force_h5=1 is the shopper-facing page. Without force_h5 the
+   desktop path redirects to shop.tiktok.com, which answers 403 TLB. */
+const SHOP='https://www.tiktok.com/view/product/';
+const SHOPQ='?force_h5=1';
 const PRODUCTS=[
  {id:'zircon',name:'Halo Hoops',price:'$13.99',tt:'1733009556661899807',
   mat:'Zircon · gold-tone alloy',
@@ -196,7 +199,7 @@ $('#shop').innerHTML=PRODUCTS.map(p=>`
     </fieldset>
     <div class="buyrow">
       <span class="price">${p.price}</span>
-      <a class="buy" href="${SHOP}${p.tt}" target="_blank" rel="noopener">Buy on TikTok Shop &rarr;</a>
+      <a class="buy" href="${SHOP}${p.tt}${SHOPQ}" target="_blank" rel="noopener">Buy on TikTok Shop &rarr;</a>
     </div>
   </div>
 </section>`).join('');
